@@ -33,6 +33,13 @@ const fs = require('node:fs/promises')
       await page.goto(base + '?lang=' + lang, { waitUntil: 'networkidle' })
       assert.deepEqual(errors, [])
       await widthCheck()
+      assert.deepEqual(
+        await page.evaluate(() => [
+          document.querySelectorAll('a[href^="https://t.me/iDoris_ServiceSale_bot"]').length,
+          document.querySelectorAll('a[href^="mailto:"]').length,
+        ]),
+        [3, 0],
+      )
       assert(
         await page.evaluate(
           () =>
