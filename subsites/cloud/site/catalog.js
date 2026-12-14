@@ -151,9 +151,9 @@ function price() {
     row(t('Annual licenses', '年度许可', 'ค่าอนุญาตรายปี'), '', money(license)) +
     row(t('Optional maintenance', '可选代维', 'การดูแลทางเลือก'), '', money(care * 24000)) +
     row(t('Next year at these rates', '同价续年', 'ปีถัดไปในอัตรานี้'), '', money(recurring)) +
-    '<a class="btn dark" href="mailto:jason@idoris.ai?subject=iDoris%20Cloud%20pilot&body=' +
+    '<a class="btn dark" target="_blank" rel="noopener" href="https://t.me/iDoris_ServiceSale_bot?text=' +
     encodeURIComponent(
-      'Seats ' +
+      'iDoris Cloud pilot: Seats ' +
         seats +
         ' / KB ' +
         kb +
