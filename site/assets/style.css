@@ -176,6 +176,8 @@ nav.top a.link:hover { color: var(--paper); }
   margin-left: 22px;
   flex-shrink: 0;
 }
+/* 会员挂载点在语言切换右侧，不能被挤成零宽或把「登录」拆行。 */
+nav.top [data-idoris-member] { flex-shrink: 0; }
 .lang-btn {
   font-family: var(--mono);
   font-size: 11px;
