@@ -19,6 +19,9 @@ body {
     'Helvetica Neue',
     'PingFang SC',
     'Microsoft Yahei',
+    'Noto Sans Thai',
+    Thonburi,
+    'Leelawadee UI',
     Arial,
     sans-serif;
 }
@@ -109,9 +112,33 @@ nav {
   font-size: 15px;
 }
 nav a:hover,
-#lang:hover,
+#lang button:hover,
 .link:hover {
   color: #bf3e00;
+}
+#lang {
+  display: flex;
+  align-items: center;
+  border: 1px solid #b5babf;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+}
+#lang button {
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+#lang button + button {
+  border-left: 1px solid #b5babf;
+}
+#lang button[aria-pressed='true'] {
+  background: #17191c;
+  color: white;
+}
+#lang button[aria-pressed='true']:hover {
+  color: white;
 }
 .actions {
   gap: 16px;
@@ -778,8 +805,55 @@ input[type='search'] {
     gap: 3px;
     padding: 6px 3px;
   }
+  html[lang='th'] #menu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[lang='th'] #menu button {
+    width: 100%;
+    min-width: 0;
+  }
   #menu svg {
     width: 15px;
+  }
+}
+html[lang='th'] .top {
+  height: auto;
+  min-height: 88px;
+  flex-wrap: wrap;
+}
+html[lang='th'] nav {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+html[lang='th'] body,
+html[lang='th'] .hero p,
+html[lang='th'] .intro,
+html[lang='th'] .tile p,
+html[lang='th'] .faq p,
+html[lang='th'] .flow p,
+html[lang='th'] .notice {
+  line-height: 1.8;
+}
+html[lang='th'] h1,
+html[lang='th'] h2,
+html[lang='th'] h3,
+html[lang='th'] .eyebrow,
+html[lang='th'] .cap,
+html[lang='th'] .label {
+  letter-spacing: 0;
+}
+html[lang='th'] h1 {
+  font-size: clamp(32px, 4.4vw, 60px);
+  line-height: 1.35;
+}
+html[lang='th'] em,
+html[lang='th'] .small,
+html[lang='th'] #menu button {
+  white-space: normal;
+}
+@media (max-width: 850px) {
+  html[lang='th'] h1 {
+    font-size: clamp(28px, 8vw, 44px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
