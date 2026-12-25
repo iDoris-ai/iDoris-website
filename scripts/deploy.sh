@@ -36,7 +36,6 @@ PAGES=(
   "/pricing"
   "/services"
   "/one-pager"
-  "/education"
 )
 
 # ─────────────────────────────────────────────

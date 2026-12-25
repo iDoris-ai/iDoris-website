@@ -217,6 +217,7 @@ async function embed(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), p = url.pathname, m = request.method;
+    if (p === '/education' || p === '/education/') return Response.redirect('https://edu.idoris.ai/', 301);
     if (p === '/api/chat' && m === 'POST') return chat(request, env);
     if (p === '/api/clip' && m === 'POST') return clip(request, env);
     if (p === '/api/embed' && m === 'POST') return embed(request, env);
