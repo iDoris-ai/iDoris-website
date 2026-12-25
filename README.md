@@ -1,63 +1,18 @@
-# iDoris.ai — 组织大脑 iDoris
+# iDoris.ai
 
-> 无数科幻片里都有那样一个存在：聪明、可靠、无所不能的智能大脑，帮人搞定一切。
-> 我们想把它造出来——不是给一家巨头，而是给**每一个个体、每一个组织、每一座城市**。
+iDoris 帮助人们更好地使用 AI。从 EDUAI 开始，未来希望帮助更多的个人和组织。
 
-🌐 **[iDoris.ai](https://idoris.ai)** — 组织的主域名，也是组织大脑这个产品的名字
-📦 本仓库是 [iDoris.ai](https://idoris.ai) 官网源码（纯静态 · Cloudflare Pages · 中英双语）
+当前的主要产品是 [EDUAI](https://edu.idoris.ai)：面向泰国及东南亚国际学校的四阶段 AI 学习课程（Touching、Learning、Practicing、Building），由学校自己的老师授课。EDUAI 产品本身不开源。
+
+本仓库是 [idoris.ai](https://idoris.ai) 官网。
+
+长期研究以开源方式进行，仍在进行中：
+
+- 方法：整理如何把 AI 用进真实工作，开源，进行中。
+- 模型调优：把模型调得更贴合具体的人和组织，开源，进行中。
+- 智能体：用智能体改善人的工作与协作，开源，进行中。
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](./LICENSE)
-
----
-
-## 关于名字
-
-iDoris.ai 是 AI 给的建议——一个烂大街的名字。等我们去注册域名，发现早被人占了。
-
-于是主域名成了 **iDoris.ai**。iDoris 同时是我们的组织名和核心产品名：**组织大脑**。这不是妥协，反而更准确——我们做的事，本来就该以那个大脑命名。
-
----
-
-## 我们在做什么
-
-**建立一个 AI 开源组织，为人类的数字未来提供更多数字公共物品，提升社会数字生活的福祉。**
-
-不是产品公司，不是咨询团队。是一群人一边做真实的东西，一边把做出来的东西开源出去。
-
----
-
-## 三个方向性产品
-
-### 🔧 Self-FDE-WorkBench — 打造你自己的 AI 利器
-
-工欲善其事，必先利其器。
-
-一个为自己、也为其他 builder 提供的开源工作台。FDE（Forward Deployed Engineer）是 Palantir 的发明：你必须到客户现场，才能看见真实的卡点。我们认为这个角色会长期存在，久到不该再叫 FDE——它是 **ANE，AI Native Engineer**：不驻场，但在场。
-
-雇不起 FDE 的组织，能不能自己 FDE？我们觉得可以。
-
-- 协议：Apache 2.0
-- 仓库：[iDoris-ai/Self-FDE-WorkBench](https://github.com/iDoris-ai/Self-FDE-WorkBench)
-- 站点：[workbench.idoris.ai](https://workbench.idoris.ai)
-
-### 🧠 iDoris — 最贴身的那个大脑
-
-小模型调优与行业训练，多模态与多模型协作。
-
-通用大模型知道所有事，唯独不知道**你的事**。iDoris 的方向是把模型调得足够小、足够专、足够贴身——最终为每个个体、组织、商业公司乃至城市，打造属于它自己的 AI 大脑。
-
-- 小模型调优（LoRA / 行业微调）
-- 行业训练与垂直能力沉淀
-- 多模态
-- 多模型协作调度
-
-### 🤖 Agent 军团 — 智脑的手和脚
-
-大脑要有手脚。我们需要用 AI 的不同能力、不同流程，去提升人类工作和协作的效率。
-
-- **Agent 开发** — 记忆（Memory）、循环（Loop）、上下文（Context）、技能（Skill）
-- **Agent 账户与安全** — Agent 怎么拥有身份、怎么被授权、怎么不闯祸
-- **Agent 跨组织协作协议** — 当每个组织都有自己的 Agent，它们之间怎么说话
 
 ---
 
