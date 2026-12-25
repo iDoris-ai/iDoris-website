@@ -34,7 +34,7 @@ import sys
 
 RED = "\033[31m"; GRN = "\033[32m"; OFF = "\033[0m"
 
-PAGE = "site/hello/index.html"
+PAGE = "docs/archive/hello/index.html"
 LANGS = ("en", "zh", "th")
 
 # 结构维度。**每一维都是「改一封忘另一封」会立刻错开的东西。**
