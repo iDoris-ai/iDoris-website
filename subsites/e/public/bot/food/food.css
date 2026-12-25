@@ -1,0 +1,398 @@
+@font-face {
+  font-family: Geist;
+  src: url(../../assets/geist.ttf);
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #153f38;
+  --paper: #fffaf0;
+  --red: #be411e;
+  --green: #dcefe1;
+  --line: #d5ded2;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px/1.6 Geist,
+    system-ui,
+    sans-serif;
+  scroll-padding-top: 18px;
+}
+body {
+  width: min(1120px, 91%);
+  margin: auto;
+}
+header,
+footer,
+.brand,
+.actions,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header,
+footer {
+  padding: 22px 0;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  gap: 8px;
+}
+.brand span {
+  font-weight: 450;
+  opacity: 0.7;
+}
+a {
+  color: inherit;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--red);
+}
+button,
+select,
+input,
+.cta {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: white;
+  border: 1px solid #afc3ba;
+  border-radius: 13px;
+  padding: 9px 14px;
+  min-height: 46px;
+  cursor: pointer;
+}
+button:hover {
+  background: #e2f5e7;
+}
+input {
+  cursor: text;
+  width: 100%;
+}
+.hero,
+#demo {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+}
+.hero {
+  padding: 50px 0 58px;
+}
+.hero img {
+  width: 100%;
+  height: auto;
+}
+.tag {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 5px 13px;
+  background: #ffebc5;
+  border-radius: 40px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(44px, 5.65vw, 76px);
+  line-height: 1.09;
+  letter-spacing: -0.06em;
+  margin: 23px 0;
+}
+em {
+  color: var(--red);
+  font-style: normal;
+}
+:lang(zh) h1,
+:lang(th) h1 {
+  font-size: clamp(36px, 4.65vw, 64px);
+  line-height: 1.26;
+  letter-spacing: -0.04em;
+}
+:lang(th) h1 {
+  font-size: clamp(32px, 4.1vw, 56px);
+}
+p {
+  color: #47615a;
+}
+.hero p,
+.intro p {
+  font-size: 18px;
+  max-width: 27em;
+}
+.actions {
+  justify-content: flex-start;
+  gap: 24px;
+  margin-top: 25px;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--red);
+  color: white;
+  border: 0;
+  text-decoration: none;
+  padding: 14px 24px;
+}
+.cta:hover {
+  background: #9d3112;
+  color: white;
+}
+#demo {
+  background: var(--green);
+  padding: 52px 6%;
+  border-radius: 30px;
+  gap: 7%;
+  grid-template-columns: 1fr 1.08fr;
+}
+#demo .tag {
+  background: #fffaf0;
+}
+h2 {
+  font-size: clamp(29px, 3.4vw, 44px);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  margin: 15px 0;
+}
+ol {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 24px 0;
+}
+li {
+  counter-increment: step;
+  margin: 12px 0;
+  font-weight: 600;
+}
+li::before {
+  content: counter(step);
+  background: var(--ink);
+  color: white;
+  display: inline-block;
+  text-align: center;
+  width: 28px;
+  line-height: 28px;
+  border-radius: 50%;
+  margin-right: 10px;
+  font-size: 14px;
+}
+small {
+  display: block;
+  color: #486259;
+  font-size: 14px;
+}
+#ticket {
+  padding: 24px;
+  background: white;
+  box-shadow: 0 10px 0 #c5ddcb;
+  border-radius: 20px;
+  scroll-margin-top: 12px;
+  outline-offset: 4px;
+  min-width: 0;
+}
+#ticket > * + * {
+  margin-top: 14px;
+}
+#ticket .cta,
+#ticket .wide {
+  width: 100%;
+}
+#ticket h3 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+#ticket .top {
+  border-bottom: 2px dashed var(--line);
+  padding-bottom: 9px;
+  color: var(--red);
+  font-weight: 650;
+  font-size: 14px;
+}
+#ticket .food {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+}
+#ticket .food strong {
+  flex: 1;
+}
+#ticket .food span {
+  font-size: 29px;
+}
+#ticket [aria-pressed='true'] {
+  border-color: var(--ink);
+  background: #e6f5e9;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+#ticket .link {
+  background: none;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 3px;
+  color: var(--ink);
+  font-size: 14px;
+  min-height: 40px;
+}
+#ticket .bill {
+  background: #fff5df;
+  padding: 16px;
+  border-radius: 12px;
+}
+#ticket label {
+  display: block;
+  font-weight: 600;
+}
+#ticket .price-edit {
+  display: grid;
+  grid-template-columns: 1fr 90px;
+  align-items: center;
+  gap: 10px;
+}
+#ticket button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#plans {
+  padding: 76px 0;
+}
+#plans > p {
+  max-width: 740px;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 30px;
+}
+article {
+  padding: 28px;
+  border-radius: 20px;
+  background: white;
+  border: 1px solid var(--line);
+}
+article b {
+  font-size: 40px;
+  letter-spacing: -0.04em;
+}
+article p {
+  margin: 16px 0;
+}
+.main-plan {
+  background: var(--ink);
+  color: white;
+}
+.main-plan p,
+.main-plan small,
+.main-plan a:hover {
+  color: #dcefe1;
+}
+footer {
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 850px) {
+  #demo {
+    padding: 26px 3%;
+    gap: 3%;
+  }
+  #ticket {
+    padding: 18px;
+  }
+  article {
+    padding: 18px;
+  }
+  .row {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 730px) {
+  .hero,
+  #demo,
+  .plans {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .hero {
+    padding: 28px 0;
+  }
+  .hero img {
+    max-width: 350px;
+    margin: auto;
+  }
+  .hero p,
+  .intro p {
+    font-size: 16px;
+  }
+  h1 {
+    font-size: clamp(40px, 11vw, 60px);
+    margin: 16px 0;
+  }
+  :lang(zh) h1,
+  :lang(th) h1 {
+    font-size: clamp(32px, 9.6vw, 48px);
+  }
+  :lang(th) h1 {
+    font-size: clamp(28px, 8.7vw, 44px);
+  }
+  #demo {
+    padding: 24px 12px;
+  }
+  .intro {
+    padding: 0 6px;
+  }
+  .intro ol {
+    display: none;
+  }
+  .intro small {
+    margin-top: 10px;
+  }
+  #plans {
+    padding: 42px 0;
+  }
+  .actions {
+    gap: 16px;
+    font-size: 15px;
+  }
+  .cta {
+    padding: 13px 16px;
+  }
+  header,
+  footer {
+    padding: 14px 0;
+    flex-wrap: wrap;
+  }
+  #ticket {
+    padding: 15px;
+  }
+  #ticket .food {
+    font-size: 15px;
+    padding: 10px 8px;
+  }
+  #ticket .food span {
+    font-size: 22px;
+  }
+  .row select {
+    padding: 8px;
+  }
+}
