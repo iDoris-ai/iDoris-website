@@ -22,7 +22,8 @@
 <title>AI creativity for high schools — iDoris</title>
 <meta name="description" content="One semester. A high-school student ships something a stranger actually uses, published on the public web. Not an AI literacy course, not prompt tricks — those are free elsewhere.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2309090C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF3B30'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2">
 <style>
   .ed-lead{max-width:780px;margin:0 auto 40px;text-align:center}
   .ed-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
@@ -43,7 +44,8 @@
   .notcourse{border:1px solid var(--line);border-radius:12px;padding:22px 24px;background:var(--ink-2);
     margin-bottom:16px}
   .notcourse .neg{font-size:14.5px;line-height:1.8;color:var(--muted);margin:0 0 14px}
-  .notcourse .neg s{color:var(--muted);opacity:.75}
+  .notcourse .neg s{color:var(--muted);opacity:.85}
+  html[data-theme="dark"] .notcourse .neg s{opacity:.75}
   .notcourse .pos{font-family:var(--display),var(--han);font-weight:500;font-size:clamp(17px,2.2vw,21px);
     line-height:1.45;color:var(--paper);margin:0}
 
@@ -58,7 +60,8 @@
   .steps{display:flex;flex-direction:column;gap:1px;background:var(--line-soft);
     border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
   .step{background:var(--ink-2);padding:20px 22px;display:grid;grid-template-columns:96px 1fr;gap:20px}
-  .step.pivot{background:var(--red-dim)}
+  .step.pivot{background:linear-gradient(var(--red-dim),var(--red-dim)),var(--ink-2)}
+  html[data-theme="dark"] .step.pivot{background:var(--red-dim)}
   .step .wk{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--red);
     text-transform:uppercase;padding-top:4px}
   .step h3{font-family:var(--display),var(--han);font-weight:500;font-size:18px;margin:0 0 5px;color:var(--paper)}
@@ -161,6 +164,11 @@
       <button class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
       <button class="lang-btn" data-lang="th" aria-pressed="false">ไทย</button>
     </div>
+    <button class="theme-btn" type="button" aria-pressed="false">
+      <svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      <span class="label" data-zh="深色模式" data-th="โหมดมืด">Dark theme</span>
+    </button>
     <span data-idoris-member></span>
   </div>
 </nav>
