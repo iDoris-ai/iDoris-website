@@ -783,3 +783,42 @@ footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
   color: var(--red);
 }
 
+
+/* ---------- 首页布局（2026-12）：图文行占满整行，不留右侧空白 ---------- */
+/* 首屏：插图面板加大加高，和左侧文字块等高观感；透明底线稿在面板里完整显示。 */
+.hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; }
+.hero h1 { font-size: clamp(40px, 5.4vw, 68px); }
+.hero-art { background: #F4F1EC; aspect-ratio: 5 / 4; display: flex; align-items: center; }
+.hero-art img { height: 100%; object-fit: contain; }
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-art { max-width: 560px; width: 100%; }
+}
+
+/* .prod 图文行在首页分节里的变体：更宽的图、去掉自带的上下留白。 */
+.prod.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); }
+.prod.wide.flip { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); }
+.prod.tight { padding: 0; border-top: 0; }
+.prod .sec-head { margin-bottom: 0; max-width: none; }
+.prod-art.contain { aspect-ratio: 5 / 4; }
+.prod-art.contain img { object-fit: contain; }
+
+/* 纯文字分节：标题在左、正文在右，两栏铺满。 */
+.sec-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.sec-split .sec-head { margin-bottom: 0; max-width: none; }
+.sec-split .sec-head h2 { margin-bottom: 0; }
+.sec-split .sec-head p { margin-top: 20px; }
+.sec-split .split-body { font-size: 15px; }
+.sec-split .quote { margin: 0; }
+
+/* EDUAI 段尾：左边主线四步，右边当前状态和按钮。 */
+.eduai-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 56px; }
+.eduai-foot .eduai-thread { margin-top: 0; }
+.eduai-status { border: 1px solid var(--line); background: var(--ink-2); padding: 26px 30px; }
+.eduai-status p { font-size: 14.5px; }
+.eduai-status .hero-actions { margin-top: 18px; }
+
+@media (max-width: 900px) {
+  .prod.wide, .prod.wide.flip, .sec-split, .eduai-foot { grid-template-columns: 1fr; gap: 32px; }
+  .prod.wide.flip .prod-art { order: 0; }
+}
