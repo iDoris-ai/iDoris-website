@@ -83,7 +83,7 @@ Implement（真的做出来）→ Operate（保证它继续能用）。
 
 ### 你手上永远有的两样东西
 
-**1. 那封信** —— [idoris.ai/hello](https://idoris.ai/hello)，中英泰三版内容一致，
+**1. 那封信** —— 线上 `/hello` 已于 2026-12-25 下线（现在跳回首页），不要再把这个链接发给客户；存档在 [`docs/archive/hello/`](../archive/hello/index.html)，首次接触改用什么材料待 Jason 另定。原说明：中英泰三版内容一致，
 发哪一版看对方习惯。
 
 **没有追踪像素、没有 slide、没有要签的东西 —— 这是刻意的。**
