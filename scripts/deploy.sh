@@ -71,7 +71,7 @@ while IFS= read -r link; do
     broken=$((broken + 1))
   fi
 done < <(grep -rhoE '(href|src)="/[^"#]*"' "$DIST" --include='*.html' \
-         | sed -E 's/^(href|src)="([^"]*)"$/\2/' | sort -u)
+         | sed -E 's/^(href|src)="([^"?]*)(\?[^"]*)?"$/\2/' | sort -u)
 
 [ "$broken" -eq 0 ] || die "发现 $broken 条站内断链，已中止发布"
 ok "站内引用（href + src）无断链"
