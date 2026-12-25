@@ -1,9 +1,17 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "idoris-estaff",
+  "main": "./worker.js",
   "compatibility_date": "2026-07-01",
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "e.idoris.ai", "custom_domain": true }],
-  "assets": { "directory": "./public" }
+  // run_worker_first 必须是 true：否则静态文件会绕过登录闸门直接返回
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  // 另需 secret：GATE_SESSION_SECRET（至少 32 个字符）
+  "vars": {
+    "PASSPORT_ISSUER": "https://passport.idoris.ai",
+    "PASSPORT_CLIENT_ID": "idoris-subsites-web",
+    "SITE_ORIGIN": "https://e.idoris.ai"
+  }
 }

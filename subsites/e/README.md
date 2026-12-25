@@ -5,12 +5,27 @@
 独立 Cloudflare Worker `idoris-estaff`，仅发布 `public/` 目录，不改变原官网 Pages 项目。仓库根目录执行以下命令。
 
 ```sh
-pnpm exec wrangler dev --config subsites/e/wrangler.jsonc --port 8795
+(cd subsites/e && pnpm exec wrangler pages dev public --compatibility-date 2026-07-01 --port 8795)   # 本地看页面，不经过登录闸门
+node --test subsites/_gate/gate.test.mjs
 pnpm exec wrangler deploy --config subsites/e/wrangler.jsonc --dry-run
 pnpm exec wrangler deploy --config subsites/e/wrangler.jsonc
 ```
 
 默认展示 12 个岗位。GTM 六人、客服三人、内容三人。按职级筛选可见 Bot 实习生 4 位、Pilothouse 专员 5 位、Agent24 部门经理 3 位。职级代表任务自主度，岗位和职级分别维护。所有人入职都需要企业知识库，公开目录只说明接入要求，按岗位列出专属资料。[people.js](public/people.js) 为角色、产品层次、参考口径和费率来源。组合选择只存在当前页面内存，切换语言保留，刷新会清空。复制后由访客自行发 LINE，邮件仅生成发给官网联系人的草稿。页面无交易、无服务器留资。站点不调用 Wow-GTM 或任何真实客户记录。
+
+### 登录闸门
+
+整站（含 css、js、图片、字体）必须先用 iDoris Passport 登录，且只有已验证的 @idoris.ai 邮箱能进。入口是 [worker.js](worker.js)，逻辑在两个子站共用的 [gate.js](../_gate/gate.js)。会话 12 小时，退出用同源的 `POST /auth/logout`，只清本站会话，不退出 Passport。
+
+首次发布按这个顺序，缺任何一步都没人能打开页面，但不会泄露内容。
+
+1. 前置条件：Passport 已登记并部署客户端 `idoris-subsites-web`（公有客户端，scope 为 `openid email`），回调含 `https://e.idoris.ai/auth/callback`。
+2. 发布本站。这时还没有密钥，整站返回 500。先发布是因为线上原来是纯静态 Worker，没有脚本时 Cloudflare 可能不接受 secret。
+3. 设置会话签名密钥，至少 32 个字符，不写进仓库，设置后立即生效。以后更换密钥会让所有人重新登录。
+
+```sh
+openssl rand -base64 32 | pnpm exec wrangler secret put GATE_SESSION_SECRET --config subsites/e/wrangler.jsonc
+```
 
 ### 报价假设
 
