@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>e-Staff by iDoris · Meet your AI team</title>
+  <meta name="description" content="Choose an AI assistant for an existing team or cover a missing role. Explore Bot, Pilothouse and Agent24 pilot packages for small businesses.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="people.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a href="./" class="logo"><img alt="" src="assets/mark.svg" width="36" height="36">e-Staff <small>by iDoris</small></a>
+    <nav>
+      <a href="#team" data-zh="挑选员工" data-th="เลือกทีม">Meet the team</a>
+      <a href="#how" data-zh="工作方式" data-th="วิธีทำงาน">How it works</a>
+      <button class="plain custom" data-zh="定制方案" data-th="ปรับแต่ง">Custom setup</button>
+    </nav>
+    <div class="actions">
+      <select aria-label="Language / 语言 / ภาษา" id="lang"><option value="en">EN</option><option value="zh">中文</option><option value="th">ไทย</option></select>
+      <button class="primary" id="bag"><svg viewBox="0 0 24 24"><path d="M4 20v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 6h6m-3-3v6"/></svg><span data-zh="我的团队" data-th="ทีมของฉัน">My team</span><b id="count">0</b></button>
+    </div>
+  </header>
+  <main>
+    <div class="hero wrap">
+      <h1><span data-zh="认识你的" data-th="รู้จัก">Meet your </span><em data-zh="电子员工" data-th="ทีม AI ของคุณ">AI team.</em></h1>
+      <p data-zh="已有专人？让 Assistant 帮他做得更快。还没设岗？让 Staff 接下这份工作。" data-th="มีคนดูแลงานอยู่แล้ว ให้ Assistant ช่วยแบ่งเบา ถ้ายังขาดคน ให้ Staff รับงานที่ตกลงกัน">Give your team an <strong>Assistant</strong> to work faster, or bring in <strong>Staff</strong> to cover a missing role.</p>
+      <p class="sub" data-zh="全员接入本企业知识库，按岗位读资料，按职级分工。关键决定由你批准。" data-th="ทุกบทบาทใช้ฐานความรู้องค์กรตามสิทธิ์ คุณอนุมัติเรื่องสำคัญ">Every role works from your company knowledge base. You control access and approve key decisions.</p>
+      <a class="food-link" id="food-link" href="bot/food/" data-zh="Bot 场景体验 · 小店预订自取 →" data-th="ลองใช้ Bot · สั่งล่วงหน้า รับที่ร้าน →">Bot demo · Food stall pickup →</a>
+    </div>
+    <section id="team" class="wrap" aria-label="Team">
+      <div class="toolbar"><div id="domains"></div><select id="levels" aria-label="Level / 职级 / ระดับ"></select></div>
+      <div class="counter"><b id="found" aria-live="polite"></b><a href="#kb" data-zh="入职需要哪些资料？" data-th="ต้องเตรียมข้อมูลอะไร">What does onboarding need?</a></div>
+      <div id="cards"></div>
+      <div class="footnote">
+        <span data-zh="角色为虚拟人物。市场薪酬仅作真人岗位参考。试点月费为估算，按范围另行确认。" data-th="ตัวละครสมมติ เงินเดือนคนทำงานใช้เพื่ออ้างอิง ค่าบริการทดลองเป็นประมาณการตามขอบเขตงาน">Fictional profiles. Human salaries are benchmarks. Pilot fees are estimates subject to scope.</span>
+        <a href="#pay" data-zh="薪酬依据" data-th="ที่มาของตัวเลข">Salary sources</a>
+      </div>
+    </section>
+    <section class="wrap lower" id="how">
+      <div id="kb">
+        <h2 data-zh="先了解你的企业，再开始工作" data-th="รู้จักธุรกิจก่อนเริ่มงาน">Every hire starts with your business</h2>
+        <p data-zh="先为全员核准公司名称、地址、主营业务、客户、产品特色、公开资料和必读内容。再补上 CI/VI、标志、配色、文案语气、禁用说法和审批人。每位员工只读获准的内容。资料过期或相互冲突时，先请你核实。" data-th="ยืนยันชื่อ ที่อยู่ ธุรกิจ ลูกค้า จุดเด่นสินค้า ข้อมูลสาธารณะ คู่มือแบรนด์ โลโก้ สี น้ำเสียง ข้อห้าม และผู้อนุมัติ แต่ละบทบาทอ่านเฉพาะส่วนที่ได้รับสิทธิ์ ข้อมูลขัดกันหรือหมดอายุต้องตรวจสอบก่อน">Confirm your company name, address, business, customers, product strengths and required reading. Add approved public sources, brand guidelines, logo, colors, tone, restrictions and approvers. Each role reads only its permitted material. Stale or conflicting facts need review.</p>
+        <p data-zh="职级说明任务的复杂度和责任范围。经验年限为能力类比。档案中的市场薪酬来自相近的真人岗位，实习生级别也可能参考正式岗位薪资。" data-th="ระดับใช้เปรียบเทียบขอบเขตงานเท่านั้น เงินเดือนอ้างอิงตำแหน่งจริงที่ใกล้เคียง แม้ในระดับฝึกงาน">Levels describe responsibility. Years of experience are an analogy. Even intern-level roles may use a full-time human job as a pay reference.</p>
+      </div>
+      <div id="layers"></div>
+      <div class="deal"><div><h3 data-zh="需要不同的组合？" data-th="ต้องการทีมแบบอื่นไหม">Need a different mix?</h3>
+        <p data-zh="单选一位、整组聘用，或告诉我们你的行业、账号和审批流程。" data-th="เลือกคนเดียว ทั้งทีม หรือออกแบบตามธุรกิจ ช่องทาง และขั้นตอนอนุมัติของคุณ">Choose one role, hire a full team or tailor a setup to your business and approval process.</p></div>
+        <button class="primary custom" data-zh="定制我的团队 ↗" data-th="ออกแบบทีม ↗">Customize my team ↗</button>
+      </div>
+      <details id="pay">
+        <summary data-zh="真人市场月薪与 iDoris 试点月费怎么算？" data-th="เงินเดือนอ้างอิงและค่าบริการคิดอย่างไร">How do salaries and pilot fees compare?</summary>
+        <p data-zh="以泰铢计。市场月薪对应近似真人岗位，职责范围更广。除 Ice 外，均采用 Manpower Thailand 2026 快消与零售业薪酬表，详见个人档案的岗位、年限与页码。Ice 采用泰国毕业生一般起薪历史区间，非清迈当前均薪。" data-th="หน่วยเป็นบาทต่อเดือน เงินเดือนอ้างอิงงานของคนที่มีหน้าที่กว้างกว่า อิง Manpower Thailand 2026 กลุ่มสินค้าอุปโภคบริโภคและค้าปลีก ยกเว้น Ice ซึ่งใช้ช่วงเงินเดือนเริ่มต้นของบัณฑิตไทยในอดีต ไม่ใช่ค่าเฉลี่ยปัจจุบันของเชียงใหม่">All amounts are monthly Thai baht. Comparable human jobs cover broader responsibilities. Profiles cite Manpower Thailand 2026, FMCG and retail, by page and experience. Ice uses a historical national graduate starting range, not a current Chiang Mai average.</p>
+        <div id="sources"></div>
+        <p id="terms"></p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap"><a href="https://idoris.ai">iDoris.ai ↗</a><span>Chiang Mai · Thailand</span></footer>
+  <dialog id="panel" aria-labelledby="panel-title"><button class="close" aria-label="Close">×</button><div id="content"></div></dialog>
+</body>
+</html>

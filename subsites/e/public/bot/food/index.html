@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Food stall Bot · iDoris e-Staff</title>
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="food.css">
+  <script defer src="food.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../../"><img src="../../assets/mark.svg" width="32" height="32" alt="">e-Staff <span>/ Bot</span></a>
+    <select id="lang" aria-label="Language / 语言 / ภาษา"><option value="en">EN</option><option value="zh">中文</option><option value="th">ไทย</option></select>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="tag" data-zh="清迈 · 小店自取 Bot" data-th="เชียงใหม่ · Bot รับออเดอร์หน้าร้าน">Chiang Mai · Pickup Bot</span>
+        <h1><span data-zh="熟客提前点好，" data-th="ลูกค้าสั่งก่อน">Order ahead.</span><br><em data-zh="到摊就能取。" data-th="ถึงร้านก็รับได้เลย">Pick up hot.</em></h1>
+        <p data-zh="一张菜单，一个链接。把菜单发到 LINE，顾客选好菜和取餐时间，你点一下接单，餐费直接收进自己的账户。" data-th="แชร์ลิงก์เมนูใน LINE ลูกค้าเลือกอาหารและเวลารับ คุณกดรับออเดอร์ แล้วรับเงินเข้าบัญชีร้านโดยตรง">Share one menu link on LINE. Your regulars choose their food and pickup time. Tap to accept and get paid directly at your stall.</p>
+        <div class="actions">
+          <a href="#demo" class="cta" data-zh="试接一单 ↓" data-th="ลองรับออเดอร์ ↓">Try an order ↓</a>
+          <a href="#plans" data-zh="看试点价格" data-th="ดูราคาทดลอง">Pilot pricing</a>
+        </div>
+      </div>
+      <img src="stall.svg" alt="" width="580" height="470">
+    </section>
+    <section id="demo">
+      <div class="intro">
+        <span class="tag" data-zh="互动样稿 · 虚拟小店" data-th="ตัวอย่างร้านจำลอง">Interactive demo · Sample shop</span>
+        <h2 data-zh="来接一笔午餐单" data-th="ลองสั่งมื้อเที่ยงกัน">Try the lunch rush</h2>
+        <p data-zh="扮演顾客和摊主，走完一笔自取订单。也可以先替摊主改改菜单。" data-th="ลองเป็นทั้งลูกค้าและเจ้าของร้าน หรือเริ่มจากแก้เมนูก่อนก็ได้">Play both sides of a pickup order. Or start by editing the stall’s menu.</p>
+        <ol>
+          <li data-zh="顾客选餐和时间" data-th="ลูกค้าเลือกอาหารและเวลา">Choose a meal and time</li>
+          <li data-zh="摊主确认能否接单" data-th="ร้านยืนยันออเดอร์">Accept or mark sold out</li>
+          <li data-zh="到店核款，取餐集章" data-th="เช็กเงิน รับอาหาร สะสมแต้ม">Check payment and stamp the card</li>
+        </ol>
+        <small data-zh="只在当前页面模拟，不发消息、不收款。刷新后清空。" data-th="ทดลองในหน้านี้เท่านั้น ไม่ส่งข้อความ ไม่รับเงินจริง รีเฟรชเพื่อล้างข้อมูล">Simulation only. No messages or money change hands. Refresh to clear.</small>
+      </div>
+      <div id="ticket" tabindex="-1" aria-live="polite"></div>
+    </section>
+    <section id="plans">
+      <span class="tag" data-zh="试点价格 · 泰铢 / 店" data-th="ราคาทดลอง · บาทต่อร้าน">Pilot pricing · THB per stall</span>
+      <h2 data-zh="先开店页，再按需接单" data-th="เริ่มจากหน้าร้าน แล้วค่อยเพิ่มระบบรับออเดอร์">Start with a storefront</h2>
+      <p data-zh="以下为年付折算月价，试点设想不抽成。支付服务商可能另收费。当前仅供体验，尚未开放购买。" data-th="ราคาเฉลี่ยต่อเดือนเมื่อจ่ายรายปี ช่วงทดลองเสนอไม่หักค่าคอมมิชชัน ผู้ให้บริการชำระเงินอาจคิดค่าธรรมเนียม ยังไม่เปิดขาย">Monthly equivalents, billed annually. Proposed pilot with no commission. Payment providers may charge separately. Preview only, no sales yet.</p>
+      <div class="plans">
+        <article>
+          <h3 data-zh="小店名片" data-th="หน้าร้าน">Storefront</h3>
+          <b>฿4.90</b><small data-zh="年付 ฿58.80 · 市场统一开通" data-th="฿58.80 ต่อปี · สมัครผ่านตลาดเป็นกลุ่ม">฿58.80 a year · Market group plan</small>
+          <p data-zh="选个店名，贴一张码。顾客随时查今天摆摊的位置和营业时间。" data-th="ตั้งชื่อร้าน ติดคิวอาร์ ให้ลูกค้าดูพิกัดและเวลาเปิดวันนี้">Pick a shop name. One QR shows today’s hours and location.</p>
+        </article>
+        <article>
+          <h3 data-zh="预订助手" data-th="ช่วยรับจอง">Preorders</h3>
+          <b>฿9.90</b><small data-zh="年付 ฿118.80" data-th="฿118.80 ต่อปี">฿118.80 a year</small>
+          <p data-zh="在店页加上预订表。顾客填好想吃什么、几份、几点取，发到 LINE 等你确认。" data-th="เพิ่มแบบจองในหน้าร้าน ลูกค้าระบุเมนู จำนวน และเวลารับ แล้วส่งทาง LINE ให้คุณยืนยัน">Add a request form. Customers send the meal, quantity and time in one LINE message for you to confirm.</p>
+        </article>
+        <article class="main-plan">
+          <h3 data-zh="自取小店" data-th="สั่งล่วงหน้ารับที่ร้าน">Pickup counter</h3>
+          <b>฿19.90</b><small data-zh="年付 ฿238.80 · 或单月 ฿29.90" data-th="฿238.80 ต่อปี หรือ ฿29.90 รายเดือน">฿238.80 a year or ฿29.90 month to month</small>
+          <p data-zh="计划用菜单照片或语音起草，核价后上架。接单、售罄、核款、集章，下次再点一份。" data-th="วางแผนให้ร่างเมนูจากรูปหรือเสียง ตรวจราคาก่อนเปิดขาย รับออเดอร์ แจ้งของหมด เช็กเงิน สะสมแต้ม และสั่งซ้ำ">Planned photo or voice menu drafts, with your price check. Accept orders, mark sold out, verify payment and reward return visits.</p>
+          <a href="#demo" data-zh="体验自取流程 ↑" data-th="ลองสั่งอาหาร ↑">Try pickup ↑</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><a class="back" href="../../" data-zh="← 返回电子员工目录" data-th="← กลับไปที่ e-Staff">← All e-Staff roles</a>iDoris · Chiang Mai</footer>
+</body>
+</html>
