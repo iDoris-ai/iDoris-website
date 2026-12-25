@@ -33,7 +33,6 @@ PAGES=(
   "/cards"
   "/card"
   "/pricing"
-  "/services"
   "/one-pager"
 )
 
@@ -49,7 +48,6 @@ for p in "${PAGES[@]}"; do
   f="$DIST${p}"
   [ "$p" = "/" ] && f="$DIST/index.html"
   # Cloudflare Pages 的 clean URL 有两种落地方式：/join 由 join.html 提供（补 .html 再找一次），
-  # /services 由 services/index.html 提供（补 /index.html 再找一次）——都试过还没有才算缺失。
   [ -f "$f" ] || f="${f}.html"
   [ -f "$f" ] || f="$DIST${p}/index.html"
   [ -f "$f" ] || die "页面缺失：${p}（PAGES 里声明了但文件不在）"
