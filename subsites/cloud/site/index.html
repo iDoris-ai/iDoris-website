@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Enterprise Cloud · iDoris</title>
+  <title>Cloud · iDoris</title>
   <meta name="description" content="Explore the iDoris private AI operations console. Manage hosts and subscriptions, review knowledge and improve AI workflows. Interactive product preview.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="cloud.css">
@@ -15,31 +15,37 @@
   <header class="wrap top" id="top">
     <a class="wordmark" href="#top"><img src="mark.svg" width="37" height="37" alt="">iDoris <span>Cloud</span></a>
     <nav>
-      <a href="#console" data-zh="管理后台">Console</a>
-      <a href="#services" data-zh="产品服务">Services</a>
-      <a href="#trust" data-zh="数据与权限">Privacy</a>
-      <a href="#plans" data-zh="定价">Pricing</a>
-      <a href="#faq" data-zh="常见问题">FAQ</a>
+      <a href="#console" data-zh="管理后台" data-th="คอนโซล">Console</a>
+      <a href="#services" data-zh="产品服务" data-th="บริการ">Services</a>
+      <a href="#trust" data-zh="数据与权限" data-th="ข้อมูลและสิทธิ์">Privacy</a>
+      <a href="#plans" data-zh="定价" data-th="ราคา">Pricing</a>
+      <a href="#faq" data-zh="常见问题" data-th="คำถามที่พบบ่อย">FAQ</a>
     </nav>
-    <div class="actions"><button id="lang" data-zh="EN">中文</button>
-      <a class="btn dark" href="mailto:jason@idoris.ai?subject=Enterprise%20Cloud%20pilot"><span data-zh="咨询试点">Discuss a pilot</span> ↗</a></div>
+    <div class="actions">
+      <div id="lang" role="group" aria-label="Language">
+        <button data-lang="en" aria-pressed="true">EN</button>
+        <button data-lang="zh" aria-pressed="false">中文</button>
+        <button data-lang="th" aria-pressed="false">ไทย</button>
+      </div>
+      <a class="btn dark" href="https://t.me/iDoris_ServiceSale_bot" target="_blank" rel="noopener"><span data-zh="咨询试点" data-th="ปรึกษาโครงการนำร่อง">Discuss a pilot</span> ↗</a>
+    </div>
   </header>
   <main>
     <section class="wrap hero">
       <div>
-        <div class="eyebrow"><i></i> Enterprise Cloud <span>/</span> <b data-zh="产品预览">Product preview</b></div>
-        <h1><span data-zh="管好 AI 主机，">Your AI fleet.</span><br><em data-zh="掌握自己的数据。">Your keys.</em></h1>
-        <p data-zh="把自购主机和 iDoris 托管主机放在同一个后台。分配工作环境、管理 AI 订阅，让团队在自己的系统里积累和使用知识。">Run your own machines and iDoris hosted machines from one console. Assign workspaces, track subscriptions and keep your team’s knowledge in your own environment.</p>
-        <div class="actions"><a class="btn primary" href="#console"><span data-zh="体验管理后台">Try the console</span> ↓</a>
-          <a class="btn outline" href="#plans" data-zh="估算费用">Estimate cost</a></div>
+        <div class="eyebrow"><i></i> iDoris Cloud <span>/</span> <b data-zh="产品预览" data-th="ตัวอย่างผลิตภัณฑ์">Product preview</b></div>
+        <h1><span data-zh="管好 AI 主机，" data-th="เครื่อง AI ของคุณ">Your AI fleet.</span><br><em data-zh="掌握自己的数据。" data-th="กุญแจของคุณ">Your keys.</em></h1>
+        <p data-zh="把自购主机和 iDoris 托管主机放在同一个后台。分配工作环境、管理 AI 订阅，让团队在自己的系统里积累和使用知识。" data-th="บริหารเครื่องขององค์กรและเครื่องที่ iDoris ดูแล จากคอนโซลเดียว จัดสรรพื้นที่ทำงาน ติดตามการสมัครใช้บริการ และเก็บความรู้ของทีมไว้ในระบบขององค์กร">Run your own machines and iDoris hosted machines from one console. Assign workspaces, track subscriptions and keep your team’s knowledge in your own environment.</p>
+        <div class="actions"><a class="btn primary" href="#console"><span data-zh="体验管理后台" data-th="ลองใช้คอนโซล">Try the console</span> ↓</a>
+          <a class="btn outline" href="#plans" data-zh="估算费用" data-th="ประเมินค่าใช้จ่าย">Estimate cost</a></div>
       </div>
       <img src="assets/doris.webp" width="1536" height="1024" alt="Doris and a small robot holding a key above linked mini PCs" fetchpriority="high">
     </section>
     <section id="console" class="band">
       <div class="wrap">
         <div class="bar"><h2>Pilothouse Cloud</h2>
-          <span class="label" data-zh="交互演示 · 仅使用虚构数据">Interactive demo · Sample data only</span></div>
-        <p class="intro" data-zh="试着添加一台主机，给容器分配服务身份，再导出一份工作记录。操作只在当前页面生效，刷新即可重置。">Add a host, assign a service identity to a container or export an archive. Changes stay on this page and reset on reload.</p>
+          <span class="label" data-zh="交互演示 · 仅使用虚构数据" data-th="สาธิตแบบโต้ตอบ · ใช้ข้อมูลสมมติเท่านั้น">Interactive demo · Sample data only</span></div>
+        <p class="intro" data-zh="试着添加一台主机，给容器分配服务身份，再导出一份工作记录。操作只在当前页面生效，刷新即可重置。" data-th="ลองเพิ่มเครื่อง มอบหมายตัวตนบริการให้คอนเทนเนอร์ หรือส่งออกคลังบทสนทนา การเปลี่ยนแปลงอยู่แค่ในหน้านี้ และรีเซ็ตเมื่อโหลดใหม่">Add a host, assign a service identity to a container or export an archive. Changes stay on this page and reset on reload.</p>
         <div class="desk" id="members">
           <aside><strong><span class="avatar">N</span> North Studio</strong><div id="menu"></div></aside>
           <div class="screen" id="screen"></div>
@@ -49,40 +55,40 @@
       </div>
     </section>
     <section class="wrap section" id="services">
-      <div class="eyebrow">01 / <b data-zh="服务组合">Services</b></div>
-      <h2 data-zh="从主机到知识，再到持续改进">Three services, one workspace</h2>
-      <p class="intro"><a href="https://hosting.idoris.ai/" class="link">Hosting ↗</a> <span data-zh="单独提供主机。已有设备可以直接从 Pilothouse Cloud 开始，再按需加装知识库和持续改进服务。">supplies machines separately. Start with Pilothouse Cloud on your own hardware, then add knowledge and improvement services as needed.</span></p>
+      <div class="eyebrow">01 / <b data-zh="服务组合" data-th="ชุดบริการ">Services</b></div>
+      <h2 data-zh="从主机到知识，再到持续改进" data-th="จากเครื่อง สู่ความรู้ แล้วสู่การปรับปรุงต่อเนื่อง">Three services, one workspace</h2>
+      <p class="intro"><a href="https://hosting.idoris.ai/" class="link">Hosting ↗</a> <span data-zh="单独提供主机。已有设备可以直接从 Pilothouse Cloud 开始，再按需加装知识库和持续改进服务。" data-th="ให้บริการเครื่องแยกต่างหาก เริ่มจาก Pilothouse Cloud บนอุปกรณ์ของคุณ แล้วเพิ่มฐานความรู้และบริการปรับปรุงต่อเนื่องได้ตามต้องการ">supplies machines separately. Start with Pilothouse Cloud on your own hardware, then add knowledge and improvement services as needed.</span></p>
       <div id="cards"></div>
     </section>
     <section class="ink" id="trust">
       <div class="wrap section">
-        <div class="eyebrow">02 / <b data-zh="部署与权限">Deployment &amp; access</b></div>
-        <h2 data-zh="谁能看到哪些数据？">Who can see what?</h2>
+        <div class="eyebrow">02 / <b data-zh="部署与权限" data-th="การติดตั้งและสิทธิ์">Deployment &amp; access</b></div>
+        <h2 data-zh="谁能看到哪些数据？" data-th="ใครเห็นข้อมูลอะไรได้บ้าง">Who can see what?</h2>
         <div id="boundaries"></div>
       </div>
     </section>
     <section class="wrap section" id="plans">
-      <div class="eyebrow">03 / <b data-zh="预算计算器">Budget calculator</b></div>
-      <h2 data-zh="一套私有部署，按年授权">One private installation. Annual licensing.</h2>
-      <p class="intro" data-zh="以下为试点估算，单位为泰铢，不构成正式报价。不含税、主机、模型调用、存储、训练和定制集成。">Illustrative pilot budgets in Thai baht, not a quote. Taxes, hardware, hosting, storage, model usage, training and custom integrations are excluded.</p>
-      <p class="intro" data-zh="试点流程 · 选择服务 → 确认设备与数据范围 → 在企业环境安装 → 邀请成员并分配主机 → 验收、撤销安装权限并交接。">Pilot steps · Choose services → Review hardware and data scope → Install privately → Invite members and assign hosts → Verify and revoke setup access.</p>
+      <div class="eyebrow">03 / <b data-zh="预算计算器" data-th="คำนวณงบประมาณ">Budget calculator</b></div>
+      <h2 data-zh="一套私有部署，按年授权" data-th="ติดตั้งแบบส่วนตัว อนุญาตใช้รายปี">One private installation. Annual licensing.</h2>
+      <p class="intro" data-zh="以下为试点估算，单位为泰铢，不构成正式报价。不含税、主机、模型调用、存储、训练和定制集成。" data-th="งบโครงการนำร่องโดยประมาณ เป็นเงินบาท ไม่ใช่ใบเสนอราคา ไม่รวมภาษี ฮาร์ดแวร์ ค่าโฮสต์ ที่เก็บข้อมูล ค่าเรียกใช้โมเดล การฝึกโมเดล และการเชื่อมต่อเฉพาะทาง">Illustrative pilot budgets in Thai baht, not a quote. Taxes, hardware, hosting, storage, model usage, training and custom integrations are excluded.</p>
+      <p class="intro" data-zh="试点流程 · 选择服务 → 确认设备与数据范围 → 在企业环境安装 → 邀请成员并分配主机 → 验收、撤销安装权限并交接。" data-th="ขั้นตอนนำร่อง · เลือกบริการ → ยืนยันเครื่องและขอบเขตข้อมูล → ติดตั้งในสภาพแวดล้อมองค์กร → เชิญสมาชิกและมอบหมายเครื่อง → ตรวจรับ เพิกถอนสิทธิ์ติดตั้ง และส่งมอบ">Pilot steps · Choose services → Review hardware and data scope → Install privately → Invite members and assign hosts → Verify and revoke setup access.</p>
       <div class="estimate">
         <div id="picker">
-          <label class="bar" for="seats"><strong data-zh="成员席位">Member seats</strong><output id="count" for="seats">10</output></label>
+          <label class="bar" for="seats"><strong data-zh="成员席位" data-th="ที่นั่งสมาชิก">Member seats</strong><output id="count" for="seats">10</output></label>
           <input type="range" min="1" max="50" value="10" id="seats">
-          <small data-zh="含 10 席，每增加 1 席每年 ฿3,600。同一成员可使用多台主机。">10 seats included. ฿3,600 per additional seat per year. Multiple hosts per member.</small>
+          <small data-zh="含 10 席，每增加 1 席每年 ฿3,600。同一成员可使用多台主机。" data-th="รวม 10 ที่นั่ง ที่นั่งเพิ่มที่ละ ฿3,600 ต่อปี สมาชิกหนึ่งคนใช้ได้หลายเครื่อง">10 seats included. ฿3,600 per additional seat per year. Multiple hosts per member.</small>
           <div id="options"></div>
         </div>
         <div class="total" id="totals" aria-live="polite"></div>
       </div>
-      <p class="intro" data-zh="年费包含许可、兼容更新、安全修复、升级包和文档。按私有部署方案，交接后 iDoris 不保留企业控制台账号。托管设备另有底层运维权限。客户可自行升级，预约代维需另行授权。">Annual licensing includes the right to use the software, compatibility updates, security fixes, release packages and documentation. The design removes iDoris console access at handover. Hosted infrastructure retains separate operator rights. Install updates yourself or approve a maintenance session.</p>
+      <p class="intro" data-zh="年费包含许可、兼容更新、安全修复、升级包和文档。按私有部署方案，交接后 iDoris 不保留企业控制台账号。托管设备另有底层运维权限。客户可自行升级，预约代维需另行授权。" data-th="ค่าอนุญาตรายปีรวมสิทธิ์ใช้ซอฟต์แวร์ อัปเดตความเข้ากันได้ การแก้ช่องโหว่ แพ็กเกจอัปเกรด และเอกสาร ตามแบบติดตั้งส่วนตัว หลังส่งมอบ iDoris ไม่คงบัญชีคอนโซลขององค์กร เครื่องที่โฮสต์ไว้มีสิทธิ์ผู้ดูแลโครงสร้างพื้นฐานแยกต่างหาก คุณอัปเกรดเองได้ หรือนัดให้ดูแลโดยต้องอนุมัติเป็นครั้ง">Annual licensing includes the right to use the software, compatibility updates, security fixes, release packages and documentation. The design removes iDoris console access at handover. Hosted infrastructure retains separate operator rights. Install updates yourself or approve a maintenance session.</p>
     </section>
     <section class="wrap section faq" id="faq">
-      <div><div class="eyebrow">04 / FAQ</div><h2 data-zh="常见问题">Questions?</h2><a class="link" href="mailto:jason@idoris.ai?subject=Cloud%20pilot" data-zh="咨询试点 ↗">Discuss a pilot ↗</a></div>
+      <div><div class="eyebrow">04 / FAQ</div><h2 data-zh="常见问题" data-th="คำถามที่พบบ่อย">Questions?</h2><a class="link" href="https://t.me/iDoris_ServiceSale_bot" target="_blank" rel="noopener" data-zh="咨询试点 ↗" data-th="ปรึกษาโครงการนำร่อง ↗">Discuss a pilot ↗</a></div>
       <div id="questions"></div>
     </section>
   </main>
-  <footer class="wrap bar"><a href="https://idoris.ai/">© iDoris.ai ↗</a><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
+  <footer class="wrap bar"><a href="https://idoris.ai/">© iDoris.ai ↗</a><a href="#top" data-zh="回到顶部 ↑" data-th="กลับด้านบน ↑">Back to top ↑</a></footer>
   <dialog id="modal"></dialog>
 </body>
 </html>

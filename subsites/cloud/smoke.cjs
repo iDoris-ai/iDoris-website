@@ -26,11 +26,20 @@ const fs = require('node:fs/promises')
       [390, 844, 'en'],
       [320, 700, 'zh'],
       [890, 800, 'en'],
+      [1440, 950, 'th'],
+      [320, 700, 'th'],
     ]) {
       await page.setViewportSize({ width, height })
       await page.goto(base + '?lang=' + lang, { waitUntil: 'networkidle' })
       assert.deepEqual(errors, [])
       await widthCheck()
+      assert.deepEqual(
+        await page.evaluate(() => [
+          document.querySelectorAll('a[href^="https://t.me/iDoris_ServiceSale_bot"]').length,
+          document.querySelectorAll('a[href^="mailto:"]').length,
+        ]),
+        [3, 0],
+      )
       assert(
         await page.evaluate(
           () =>
@@ -39,10 +48,14 @@ const fs = require('node:fs/promises')
         ),
       )
       if (process.env.CAPTURE) await page.screenshot({ path: process.env.CAPTURE + '/' + width + '.png' })
-      await page.click('#lang')
-      assert.equal(await page.locator('html').getAttribute('lang'), lang === 'zh' ? 'en' : 'zh-CN')
-      await widthCheck()
-      await page.click('#lang')
+      const htmlLang = { en: 'en', zh: 'zh-CN', th: 'th' }
+      for (const code of ['en', 'zh', 'th']) {
+        await page.locator('#lang [data-lang="' + code + '"]').click()
+        assert.equal(await page.locator('html').getAttribute('lang'), htmlLang[code])
+        await widthCheck()
+      }
+      await page.locator('#lang [data-lang="' + lang + '"]').click()
+      assert.equal(await page.locator('html').getAttribute('lang'), htmlLang[lang])
       await page.click('a[href="#console"]')
       if (process.env.CAPTURE)
         await page
