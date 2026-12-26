@@ -6,9 +6,10 @@
 <title data-zh="我的钱包 · 充值 — iDoris" data-th="กระเป๋าของฉัน · เติมเงิน — iDoris">My wallet · top up — iDoris</title>
 <meta name="description" content="Your AI card token wallet. Top up offline (we credit your balance) or with community points." data-zh="你的 AI 体验卡 token 钱包。线下支付后我们给你上余额，或用社区积分充值。" data-th="กระเป๋าโทเคนบัตร AI ของคุณ เติมแบบออฟไลน์ (เราเติมยอดให้) หรือด้วยแต้มชุมชน">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2309090C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF3B30'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/style.css?v=4">
 <style>
-  .wallet{border:1px solid var(--line);background:linear-gradient(180deg,rgba(157,140,255,.06),var(--ink-2));border-radius:16px;padding:26px 28px;margin-top:8px}
+  .wallet{border:1px solid var(--line);background:linear-gradient(180deg,rgba(var(--violet-rgb),.06),var(--ink-2));border-radius:16px;padding:26px 28px;margin-top:8px}
   .wallet .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
   .wallet .code{font-family:var(--mono);font-size:20px;color:var(--paper);letter-spacing:.06em;margin:8px 0;word-break:break-all}
   .wallet .bal{font-family:var(--display),var(--han);font-weight:500;font-size:34px;color:var(--paper)}
@@ -24,7 +25,7 @@
   .opt a.link2{color:var(--paper);border-bottom:1px solid var(--line)}
   .opt a.link2:hover{color:var(--red);border-color:var(--red)}
   .opt input{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:8px;color:var(--paper);font-family:var(--mono);font-size:14px;padding:11px 12px;margin:6px 0;box-sizing:border-box}
-  .opt button.act{width:100%;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:12px;border:1px solid var(--red);background:var(--red);color:var(--ink);font-weight:600;border-radius:2px;cursor:pointer;margin-top:6px}
+  .opt button.act{width:100%;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:12px;border:1px solid var(--red);background:var(--red);color:var(--on-red);font-weight:600;border-radius:2px;cursor:pointer;margin-top:6px}
   .opt button.act:hover:not(:disabled){background:transparent;color:var(--red)}
   .opt button.act:disabled{opacity:.5;cursor:progress}
   .msg{font-size:12.5px;margin-top:8px;min-height:1em}
@@ -48,6 +49,12 @@
       <button class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
       <button class="lang-btn" data-lang="th" aria-pressed="false">ไทย</button>
     </div>
+    <button class="theme-btn" type="button" aria-pressed="false">
+      <svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      <span class="label" data-zh="深色模式" data-th="โหมดมืด">Dark theme</span>
+    </button>
+    <span data-idoris-member></span>
   </div>
 </nav>
 
@@ -97,7 +104,7 @@
   <div class="wrap">
     <div>
       <div style="color:var(--paper);font-weight:500;margin-bottom:6px">iDoris.ai</div>
-      <div data-zh="iDoris · 应用 AI 伙伴 · 组织大脑 · 数字公共物品 · Apache 2.0" data-th="iDoris · พาร์ทเนอร์ AI ที่ใช้ได้จริง · สมององค์กร · สาธารณประโยชน์ดิจิทัล · Apache 2.0">iDoris · Applied AI Partner · The Organizational Brain · Digital Public Goods · Apache 2.0</div>
+      <div data-zh="iDoris · 帮助更多人用好 AI" data-th="iDoris · ช่วยให้ผู้คนทำงานกับ AI ได้ดีขึ้น">iDoris · Helping people work better with AI</div>
     </div>
     <div class="links">
       <a href="/" data-zh="返回首页" data-th="กลับหน้าแรก">Home</a>
@@ -144,5 +151,6 @@
     };
   })();
 </script>
+<script src="https://my.idoris.ai/widget.js" defer></script>
 </body>
 </html>

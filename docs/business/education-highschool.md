@@ -1,7 +1,7 @@
 # 高中 AI 创造力课程 — 学校采购版
 
 > 面向高中的一学期课程,按班采购。**事实来源在这一份**,
-> 对外表达是 [`/education`](../../site/education/index.html) 页面与 `/one-pager` 的板块。
+> 对外页面 `/education` 已于 2026-12-25 下线（学校方向统一为 EDUAI，见 <https://edu.idoris.ai>），本文仅作内部存档。
 > 服务定义见 [`services.md`](services.md) · 定价逻辑见 [`pricing.md`](pricing.md)
 > 版本：v0.1 · 2026-09-10
 

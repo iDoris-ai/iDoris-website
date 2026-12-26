@@ -32,11 +32,8 @@ PAGES=(
   "/buy"
   "/cards"
   "/card"
-  "/hello"
   "/pricing"
-  "/services"
   "/one-pager"
-  "/education"
 )
 
 # ─────────────────────────────────────────────
@@ -51,7 +48,6 @@ for p in "${PAGES[@]}"; do
   f="$DIST${p}"
   [ "$p" = "/" ] && f="$DIST/index.html"
   # Cloudflare Pages 的 clean URL 有两种落地方式：/join 由 join.html 提供（补 .html 再找一次），
-  # /hello 由 hello/index.html 提供（补 /index.html 再找一次）——都试过还没有才算缺失。
   [ -f "$f" ] || f="${f}.html"
   [ -f "$f" ] || f="$DIST${p}/index.html"
   [ -f "$f" ] || die "页面缺失：${p}（PAGES 里声明了但文件不在）"
@@ -71,7 +67,7 @@ while IFS= read -r link; do
     broken=$((broken + 1))
   fi
 done < <(grep -rhoE '(href|src)="/[^"#]*"' "$DIST" --include='*.html' \
-         | sed -E 's/^(href|src)="([^"]*)"$/\2/' | sort -u)
+         | sed -E 's/^(href|src)="([^"?]*)(\?[^"]*)?"$/\2/' | sort -u)
 
 [ "$broken" -eq 0 ] || die "发现 $broken 条站内断链，已中止发布"
 ok "站内引用（href + src）无断链"
