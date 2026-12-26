@@ -238,6 +238,15 @@ export function createGate({
     return redirect(authorize.toString(), [setCookie(LOGIN_COOKIE, pending, LOGIN_MAX_AGE)])
   }
 
+  // GET /auth/notice?return=<站内路径>：跳去 Passport 之前先说清楚谁能进，免得外部访客登录完才被拒。
+  function notice(url, config) {
+    const returnTo = safeReturnPath(url.searchParams.get('return'), config.site)
+    return page(200, '本站只对 iDoris 内部成员开放，需要用 @idoris.ai 邮箱登录，其他邮箱进不来。', 'This site is for iDoris staff only. Sign in with an @idoris.ai email address; other addresses cannot get in.', {
+      href: '/auth/login?return=' + encodeURIComponent(returnTo),
+      text: '用 @idoris.ai 邮箱登录 / Sign in with an @idoris.ai email',
+    })
+  }
+
   // GET /auth/callback
   async function callback(request, url, config) {
     const query = url.searchParams
@@ -292,6 +301,7 @@ export function createGate({
     const { method } = request
 
     if (url.pathname === '/auth/login') return method === 'GET' ? login(request, url, config) : text(405, 'Method not allowed', { Allow: 'GET' })
+    if (url.pathname === '/auth/notice') return method === 'GET' ? notice(url, config) : text(405, 'Method not allowed', { Allow: 'GET' })
     if (url.pathname === '/auth/callback') return method === 'GET' ? callback(request, url, config) : text(405, 'Method not allowed', { Allow: 'GET' })
     if (url.pathname === '/auth/logout') return method === 'POST' ? logout(request, config) : text(405, 'Method not allowed', { Allow: 'POST' })
 
@@ -299,7 +309,7 @@ export function createGate({
     if (!session) {
       if (method !== 'GET' && method !== 'HEAD') return text(401, 'Unauthorized')
       const target = safeReturnPath(url.pathname + url.search, config.site)
-      return redirect(config.site + '/auth/login?return=' + encodeURIComponent(target))
+      return redirect(config.site + '/auth/notice?return=' + encodeURIComponent(target))
     }
 
     const asset = await env.ASSETS.fetch(request)

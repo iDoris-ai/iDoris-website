@@ -105,13 +105,31 @@ async function assertNoSession(world, res, status) {
   assert.deepEqual(world.served, [])
 }
 
-test('未登录的 GET 和 HEAD 重定向到登录页，并记住原路径', async () => {
+test('未登录的 GET 和 HEAD 重定向到登录前提示页，并记住原路径', async () => {
   const world = setup()
   for (const method of ['GET', 'HEAD']) {
     const res = await world.request('/bot/food/?lang=zh', { method })
     assert.equal(res.status, 302)
-    assert.equal(res.headers.get('location'), SITE + '/auth/login?return=' + encodeURIComponent('/bot/food/?lang=zh'))
+    assert.equal(res.headers.get('location'), SITE + '/auth/notice?return=' + encodeURIComponent('/bot/food/?lang=zh'))
   }
+  assert.deepEqual(world.served, [])
+})
+
+test('登录前提示页：先说明只接受 @idoris.ai 邮箱，再给登录链接；不发起登录，不给内容', async () => {
+  const world = setup()
+  const res = await world.request('/auth/notice?return=' + encodeURIComponent('/bot/food/?lang=zh'))
+  assert.equal(res.status, 200)
+  assert.equal(res.headers.get('set-cookie'), null)
+  assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow')
+  const html = await res.text()
+  assert.match(html, /@idoris\.ai/)
+  assert.match(html, /href="\/auth\/login\?return=%2Fbot%2Ffood%2F%3Flang%3Dzh"/)
+  for (const value of ['https://evil.com', '//evil.com', '"><script>alert(1)</script>']) {
+    const bad = await (await world.request('/auth/notice?return=' + encodeURIComponent(value))).text()
+    assert.match(bad, /href="\/auth\/login\?return=%2F"/, value)
+    assert.doesNotMatch(bad, /evil|<script/, value)
+  }
+  assert.equal((await world.request('/auth/notice', { method: 'POST' })).status, 405)
   assert.deepEqual(world.served, [])
 })
 
@@ -301,7 +319,7 @@ test('开放重定向被拒，一律回首页', async () => {
   assert.equal(safeReturnPath(null, SITE), '/')
   assert.equal(safeReturnPath('/a?next=https://evil.com', SITE), '/a?next=https://evil.com')
   const direct = await setup().request(SITE + '//evil.com')
-  assert.equal(direct.headers.get('location'), SITE + '/auth/login?return=%2F')
+  assert.equal(direct.headers.get('location'), SITE + '/auth/notice?return=%2F')
 })
 
 test('子请求不会覆盖正在进行的登录', async () => {
