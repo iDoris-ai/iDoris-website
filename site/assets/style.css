@@ -702,6 +702,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 26px; flex-wr
 footer a { color: var(--paper-dim); }
 footer a:hover { color: var(--red); }
 footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
+footer .creed { margin-top: 6px; max-width: 64ch; }
 
 /* reveal */
 .rise { opacity: 0; transform: translateY(18px); animation: rise .8s cubic-bezier(.2,.7,.3,1) forwards; }
