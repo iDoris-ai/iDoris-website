@@ -3,7 +3,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { createGate, safeReturnPath } from './gate.js'
+import { createHash } from 'node:crypto'
+import { createGate, safeReturnPath, PAGE_CSS, PAGE_CSS_HASH } from './gate.js'
 
 const ISSUER = 'https://passport.idoris.ai'
 const SITE = 'https://e.idoris.ai'
@@ -367,4 +368,15 @@ test('两个子站的 wrangler 配置：所有路径先进闸门，没有旁路�
     assert.equal(config.preview_urls, false)
     assert.deepEqual(config.vars, { PASSPORT_ISSUER: ISSUER, PASSPORT_CLIENT_ID: CLIENT, SITE_ORIGIN: site })
   }
+})
+
+test('提示页：内联样式的哈希与 CSP 一致，除这段样式外什么都不放行', async () => {
+  assert.equal(PAGE_CSS_HASH, 'sha256-' + createHash('sha256').update(PAGE_CSS).digest('base64'))
+  const world = setup()
+  const res = await world.request('/auth/notice?return=%2F')
+  const csp = res.headers.get('content-security-policy')
+  assert.equal(csp, `default-src 'none'; style-src '${PAGE_CSS_HASH}'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`)
+  const html = await res.text()
+  assert.equal(html.match(/<style>([\s\S]*?)<\/style>/)[1], PAGE_CSS)
+  assert.doesNotMatch(html, /<script|<link|<img|url\(|@import|style=/)
 })

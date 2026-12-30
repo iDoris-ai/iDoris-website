@@ -137,22 +137,41 @@ function respond(status, body, { cookies = [], headers = {} } = {}) {
 
 const redirect = (location, cookies) => respond(302, null, { cookies, headers: { Location: location } })
 
+// 提示页的样式。内联在页面里，CSP 只放行这一段（按哈希），不放行其他样式、脚本和外部资源。
+// 改这里就要同步改 PAGE_CSS_HASH：gate.test.mjs 会核对两者是否一致。
+export const PAGE_CSS = `body{margin:0;background:#F4F1EC;color:#09090C;font:16px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace}
+main{max-width:520px;margin:12vh auto 0;padding:0 24px}
+.brand{font-weight:600;letter-spacing:.04em;margin:0 0 28px}
+.brand b{color:#B3261E}
+.card{background:#fff;border:1px solid rgba(9,9,12,.14);border-left:4px solid #B3261E;padding:26px 28px 28px}
+p{margin:0 0 12px}
+.en{color:#4E4D57;font-size:14px}
+a{display:inline-block;margin-top:12px;padding:11px 18px;background:#09090C;color:#F4F1EC;text-decoration:none;font-size:14px;font-weight:600}
+a:hover,a:focus{background:#B3261E}`
+export const PAGE_CSS_HASH = 'sha256-aYt0ALi0MlmZNfR8Ko8uhdnbTGt1oIZXwzu/VXrde4s='
+
 function page(status, zh, en, link, cookies) {
   const html = `<!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iDoris</title>
+<style>${PAGE_CSS}</style>
+<main>
+<p class="brand"><b>i</b>DORIS</p>
+<div class="card">
 <p>${zh}</p>
-<p lang="en">${en}</p>
-<p><a href="${link.href}">${link.text}</a></p>
+<p class="en" lang="en">${en}</p>
+<a href="${link.href}">${link.text}</a>
+</div>
+</main>
 </html>
 `
   return respond(status, html, {
     cookies,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
-      'Content-Security-Policy': "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      'Content-Security-Policy': `default-src 'none'; style-src '${PAGE_CSS_HASH}'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
     },
   })
 }
