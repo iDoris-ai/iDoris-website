@@ -78,6 +78,19 @@ h3.sub { margin:32px 0 14px; font-size:16px; }
 .steps .num { position:relative; display:grid; place-items:center; width:36px; height:36px; margin-bottom:16px; background:var(--red); color:#fff; font-weight:600; }
 .steps p { margin:0; font-size:14px; }
 
+/* 四个阶段：当前阶段实心红，其余空心 */
+.stages { list-style:none; margin:26px 0 24px; padding:0; display:grid; grid-template-columns:repeat(4,1fr); }
+.stages li { position:relative; margin:0; padding:0 20px 0 0; }
+.stages li::before { content:""; position:absolute; top:17px; left:0; right:0; border-top:2px dashed var(--muted); }
+.stages li:last-child::before { display:none; }
+.stages .num { position:relative; display:grid; place-items:center; width:36px; height:36px; margin-bottom:14px; background:var(--bg); border:2px solid var(--muted); color:var(--muted); font-weight:600; }
+.stages .now .num { background:var(--red); border-color:var(--red); color:#fff; }
+.stages h3 { margin:10px 0 6px; }
+.stages p { margin:0; font-size:14px; color:var(--dim); }
+.chip.now { color:var(--red); }
+.chip.now::before { background:currentColor; }
+.focus p { margin:4px 0 0; font-size:14px; color:var(--dim); }
+
 /* 两层 */
 .cols { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
 .stack { margin-bottom:12px; }
@@ -126,7 +139,7 @@ figcaption .chip { flex:none; }
 .repos li { display:grid; grid-template-columns:220px 1fr; gap:4px 20px; margin:0; padding:8px 0; overflow-wrap:anywhere; }
 
 @media (max-width:760px) {
-  .grid.three, .grid.two, .cols, .steps { grid-template-columns:1fr; }
+  .grid.three, .grid.two, .cols, .steps, .stages { grid-template-columns:1fr; }
   section { padding:34px 0; }
   html { scroll-padding-top:12px; }
   .top { position:static; }
@@ -141,6 +154,10 @@ figcaption .chip { flex:none; }
   .steps li::before { top:0; bottom:0; left:17px; right:auto; border-top:0; border-left:2px solid var(--red); }
   .steps .num { position:absolute; left:0; top:0; }
   .steps h3 { padding-top:6px; }
+  .stages li { padding:0 0 26px 54px; }
+  .stages li:last-child { padding-bottom:0; }
+  .stages li::before { top:0; bottom:0; left:17px; right:auto; border-top:0; border-left:2px dashed var(--muted); }
+  .stages .num { position:absolute; left:0; top:0; }
   .marks li { grid-template-columns:1fr; gap:6px; }
   .scene { grid-template-columns:1fr; }
   .devices { grid-template-columns:1fr; }

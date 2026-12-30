@@ -17,6 +17,7 @@
       <a href="#data-protection" data-zh="数据保护">Data protection</a>
       <a href="#hardware" data-zh="硬件">Hardware</a>
       <a href="#work" data-zh="怎么合作">How we work</a>
+      <a href="#roadmap" data-zh="走到哪一步">Stages</a>
       <a href="#status" data-zh="现状">Status</a>
       <a href="#open" data-zh="开源">Open source</a>
     </nav>
@@ -29,7 +30,7 @@
 
 <main class="wrap">
   <section class="hero" id="mission">
-    <p class="notice" data-zh="<b>开发中，还没有正式发布。</b>这一页介绍 Agent24 是什么、我们怎么做、今天做到了哪一步。个人用的客户端已经可以下载，组织用的部分还没有做出来。<a href=&quot;#status&quot;>看现状表</a>"><b>In development, not launched.</b> This page explains what Agent24 is, how we work and how far we have got. The client for one person can be downloaded today. The part for organizations has not been built. <a href="#status">See the status table</a></p>
+    <p class="notice" data-zh="<b>开发中，还没有正式发布。</b>这一页介绍 Agent24 是什么、我们怎么做、今天做到了哪一步。个人用的客户端已经可以下载，组织用的部分还没有做出来。<a href=&quot;#roadmap&quot;>看我们走到哪一步</a>"><b>In development, not launched.</b> This page explains what Agent24 is, how we work and how far we have got. The client for one person can be downloaded today. The part for organizations has not been built. <a href="#roadmap">See where we are</a></p>
     <p class="label" data-zh="我们的使命">Our mission</p>
     <h1 data-zh="通过建立 AI Native <span class=nb>数字系统，</span><span class=nb>帮助组织和人们</span><span class=nb>更好地使用 AI。</span>">We build AI-native systems that help people and organizations get more out of AI.</h1>
     <p class="lede" data-zh="我们的愿景：人人拥有数字福祉。">Our vision: a digital future where everyone thrives.</p>
@@ -162,7 +163,7 @@
       </div>
       <div class="card">
         <h3 data-zh="4. 开源">4. Open source</h3>
-        <p data-zh="Agent24 客户端和 iDoris 的代码公开，可以检查，也可以自己部署。">The code of the Agent24 client and iDoris is public. You can inspect it and run it yourself.</p>
+        <p data-zh="装在你机器上的我们的软件全部开源，不另设企业版。Agent24 客户端和 iDoris 的代码已经公开，可以检查，也可以自己部署；组织端做出来后同样开源。">All of our software that runs on your machines is open source, with no separate enterprise edition. The code of the Agent24 client and iDoris is already public: you can inspect it and run it yourself. The organization side will be open source too once it is built.</p>
       </div>
     </div>
   </section>
@@ -264,13 +265,97 @@
       </div>
       <div>
         <dt data-zh="调优服务">Tuning service</dt>
-        <dd data-zh="交接之后，继续改进已经在用的流程和智能体。我们按「远程进行、不看企业的原始数据」来设计它，具体做法还没有定。">After handover, further improvement of the processes and agents already in use. We are designing it to be done remotely, without looking at the organization's raw data; how exactly is not settled yet.</dd>
+        <dd data-zh="交接之后，继续改进已经在用的流程和智能体。先只做月度体检：节点每月生成一份报告和问题清单，企业负责人看过才发给我们。我们按「远程进行、不看企业的原始数据」来设计它。更深的改进和专属小模型以后再开。">After handover, further improvement of the processes and agents already in use. It starts with a monthly check-up only: the node produces a report and a list of problems, and someone in charge at the organization reads it before it is sent to us. We are designing it to be done remotely, without looking at the organization's raw data. Deeper improvement and custom small models come later.</dd>
       </div>
       <div>
         <dt data-zh="硬件">Hardware</dt>
         <dd data-zh="替你采购机器，并预先装好软件。">We buy the machine for you and install the software beforehand.</dd>
       </div>
     </dl>
+
+    <h3 class="sub" data-zh="打算怎么收费">How we plan to charge</h3>
+    <p data-zh="年费按组织规模分三档，同一档里人多人少不加钱，也不按请求次数收。价格还没有定。">A yearly fee in three tiers by organization size. Within a tier, more people do not cost more, and we do not charge per request. Prices are not set yet.</p>
+  </section>
+
+  <section id="roadmap">
+    <h2 data-zh="我们走到哪一步">Where we are</h2>
+    <p data-zh="我们自己分四个阶段走，<b>现在在第一阶段</b>。做到写明的条件才进入下一个阶段，所以这里不写日期。">Our own work has four stages, and <b>we are in the first</b>. We move on only when the conditions for a stage are met, so there are no dates here.</p>
+    <ol class="stages">
+      <li class="now" aria-current="step">
+        <span class="num" aria-hidden="true">1</span>
+        <span class="chip now" data-zh="现在在这里">We are here</span>
+        <h3 data-zh="自己先用起来">Use it ourselves</h3>
+        <p data-zh="证明它在我们自己的业务里好用。">Prove that it works in our own business.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">2</span>
+        <span class="chip none" data-zh="没开始">Not started</span>
+        <h3 data-zh="示范一到三家">Demonstrate to one to three organizations</h3>
+        <p data-zh="验证工作方法和模块换一家也能用。">Check that the method and modules also work elsewhere.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">3</span>
+        <span class="chip none" data-zh="没开始">Not started</span>
+        <h3 data-zh="开箱即用包">Ready-to-use package</h3>
+        <p data-zh="小组织买了、接入、培训完就能用。">Small organizations buy it, connect it, get trained and start.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">4</span>
+        <span class="chip none" data-zh="没开始">Not started</span>
+        <h3 data-zh="交给伙伴复制">Partners take it further</h3>
+        <p data-zh="安装和培训由伙伴做，我们专注产品和模块。">Partners install and train; we focus on the product and modules.</p>
+      </li>
+    </ol>
+    <div class="card first">
+      <h3 data-zh="第一阶段的三个重心">What we focus on in stage one</h3>
+      <ul class="marks focus">
+        <li>
+          <span class="chip part" data-zh="部分">Partly</span>
+          <div><b data-zh="把数据保护做完，接上 Agent24">Finish data protection and connect it to Agent24</b><p data-zh="设计已定稿，默认不出本机和规则检测已上线。还差：换成占位符再外发、用本地模型识别人名和地址、管理员开关、外发记录，以及 Agent24 一侧的接入。">The design is final. Staying on the local machine by default and rule-based detection are live. Still to do: placeholders before sending out, recognising names and addresses with a local model, the administrator switch, a record of what went out, and the Agent24 side.</p></div>
+        </li>
+        <li>
+          <span class="chip none" data-zh="没有">Not built</span>
+          <div><b data-zh="做出组织节点的最小版本">Build the smallest working organization node</b><p data-zh="一台放在公司里、全团队共用的机器。先由我们自己的团队每天在上面干活。">One machine in the office that the whole team shares. Our own team will work on it every day first.</p></div>
+        </li>
+        <li>
+          <span class="chip none" data-zh="没开始">Not started</span>
+          <div><b data-zh="把我们自己的一段业务搬上去">Move a piece of our own business onto it</b><p data-zh="从头到尾跑通一段真实业务，从中做出第一批可复用的模块，把工作步骤写成文。">Run one real piece of work from start to finish, turn it into the first reusable modules, and write down the working steps.</p></div>
+        </li>
+      </ul>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <h3 data-zh="同时在第一阶段要做的">Also part of stage one</h3>
+        <ul class="marks">
+          <li><span class="chip none" data-zh="没有">Not built</span><span data-zh="推荐硬件清单第一版：Apple 和 NVIDIA 各一档，自己实测。">First list of recommended hardware: one Apple and one NVIDIA option, tested by us.</span></li>
+          <li><span class="chip none" data-zh="没开始">Not started</span><span data-zh="月度体检：先在我们自己的节点上手工做。">Monthly check-up: done by hand on our own node first.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 data-zh="第一阶段怎样算做完">When stage one is done</h3>
+        <ul>
+          <li data-zh="团队连续四周每天使用组织节点。">Our team has used the organization node every day for four weeks in a row.</li>
+          <li data-zh="一段真实业务从头到尾在节点上跑通，换一个人能接手。">One real piece of work runs on the node from start to finish, and someone else can take it over.</li>
+          <li data-zh="含敏感内容的请求，要么留在本机，要么脱敏后外发，都有记录可查。">Requests with sensitive content either stay on the local machine or go out with the sensitive parts removed, and there is a record of each.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="sub" data-zh="后面三个阶段怎样算做完">When the later stages are done</h3>
+    <dl class="offers">
+      <div>
+        <dt data-zh="2. 示范一到三家">2. Demonstrate to one to three organizations</dt>
+        <dd data-zh="至少一家在我们退出后，自己用满一个月；第二家用上了第一家留下的模块；至少一家付了一年年费，并做过一次备份恢复。">At least one organization keeps using it for a full month after we leave. The second one uses modules left by the first. At least one has paid for a year and has restored from a backup once.</dd>
+      </div>
+      <div>
+        <dt data-zh="3. 开箱即用包">3. Ready-to-use package</dt>
+        <dd data-zh="公开价格之后的新客户里，一半以上不需要调研和定制。至少看六家。">More than half of the new customers after prices are published need no study or custom work. We count at least six.</dd>
+      </div>
+      <div>
+        <dt data-zh="4. 交给伙伴复制">4. Partners take it further</dt>
+        <dd data-zh="伙伴独立完成一家交付，我们没有到场。">A partner completes one delivery without us being there.</dd>
+      </div>
+    </dl>
+    <p data-zh="第二阶段有一条硬条件：数据保护，以及节点的更新、加密异地备份、远程访问、故障响应没有做完，就不收年费，只做一次性收费的示范。">One firm rule for stage two: until data protection and the node's updates, encrypted off-site backup, remote access and fault response are finished, we take no yearly fees and only do demonstrations for a one-time fee.</p>
   </section>
 
   <section id="status">
@@ -331,7 +416,7 @@
       <li><b>Agent24</b><a href="https://github.com/iDoris-ai/Agent24">github.com/iDoris-ai/Agent24</a></li>
       <li><b>iDoris</b><a href="https://github.com/iDoris-ai/iDoris">github.com/iDoris-ai/iDoris</a></li>
       <li><b>Pilothouse</b><span data-zh="现在是私有的，以后会开源。">Private today, to be open-sourced later.</span></li>
-      <li><b data-zh="主机管理端">Host-management console</b><span data-zh="不开源。">Not open source.</span></li>
+      <li><b data-zh="主机管理端">Host-management console</b><span data-zh="不开源。这是我们自己运营用的，不装在你的机器上。">Not open source. We use it for our own operations; it is not installed on your machines.</span></li>
     </ul>
   </section>
 
