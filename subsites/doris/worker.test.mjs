@@ -35,7 +35,7 @@ test('gated and misconfigured: nothing is served', async () => {
 })
 
 test('/internal/ stays behind sign-in even when the site is public', async () => {
-  for (const path of ['/internal', '/internal/', '/internal/data-protection/', '/internal/data-protection/page.css', '/Internal/data-protection/', '//internal/data-protection/', '/%69nternal/data-protection/', '/internal%2Fdata-protection/', '/\\internal/x', '/internal/%E0%A4%A']) {
+  for (const path of ['/internal', '/internal/', '/internal/data-protection/', '/internal/data-protection/page.css', '/Internal/data-protection/', '//internal/data-protection/', '/%69nternal/data-protection/', '/internal%2Fdata-protection/', '/\\internal/x', '/internal/%E0%A4%A', '/x%2f..%2finternal/data-protection/', '/x%2F..%5Cinternal/data-protection/']) {
     const res = await worker.fetch(get(path), env({ SITE_PUBLIC: 'true' }))
     assert.notEqual(res.status, 200, path)
     assert.notEqual(await res.text(), 'page', path)
@@ -51,4 +51,14 @@ test('public site with the secret missing: public pages still load, /internal/ s
   const e = env({ SITE_PUBLIC: 'true', GATE_SESSION_SECRET: undefined })
   assert.equal((await worker.fetch(get('/'), e)).status, 200)
   assert.equal((await worker.fetch(get('/internal/data-protection/'), e)).status, 500)
+})
+
+test('public site: /auth/ still goes to the gate, so sign-in for /internal/ works', async () => {
+  const res = await worker.fetch(get('/auth/notice?return=%2Finternal%2Fdata-protection%2F'), env({ SITE_PUBLIC: 'true' }))
+  assert.equal(res.status, 200)
+  const html = await res.text()
+  assert.notEqual(html, 'page')
+  assert.match(html, /@idoris\.ai/)
+  const page = await worker.fetch(get('/authors/'), env({ SITE_PUBLIC: 'true' }))
+  assert.equal(await page.text(), 'page')
 })

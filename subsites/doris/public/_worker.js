@@ -4,7 +4,7 @@ const gate = createGate()
 
 /**
  * /internal/ 下是内部设计页：整站公开之后也始终要登录。
- * 路径先解码、转小写、合并连续斜杠再判断，免得用 %69nternal、/Internal、//internal 绕过；
+ * 路径先解码、转小写、按斜杠拆段再判断，免得用 %69nternal、/Internal、//internal、%2f..%2f 绕过；
  * 解码失败的路径一律按内部处理。/auth/ 是登录流程本身，也交给闸门。
  */
 export function alwaysGated(url) {
@@ -14,8 +14,9 @@ export function alwaysGated(url) {
   } catch {
     return true
   }
-  path = path.toLowerCase().replace(/[\\/]+/g, '/')
-  return path === '/internal' || path.startsWith('/internal/') || path.startsWith('/auth/')
+  const segments = path.toLowerCase().split(/[\\/]+/).filter(Boolean)
+  // 解码后任何一段是 internal 就算内部：/x%2f..%2finternal/ 解码成 /x/../internal/，不去猜资源服务怎么处理 ..
+  return segments.includes('internal') || segments[0] === 'auth'
 }
 
 export default {
