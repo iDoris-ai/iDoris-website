@@ -14,6 +14,7 @@
     <a class="brand" href="/"><b>i</b>DORIS <span>/ Agent24</span></a>
     <nav>
       <a href="#agent24" data-zh="产品定位">Agent24</a>
+      <a href="#node" data-zh="组织节点">Node</a>
       <a href="#data-protection" data-zh="数据保护">Data protection</a>
       <a href="#hardware" data-zh="硬件">Hardware</a>
       <a href="#work" data-zh="怎么合作">How we work</a>
@@ -132,6 +133,37 @@
           <p class="label" data-zh="给开发者和初创团队用">For developers and startup teams</p>
           <p data-zh="最新的技术先在这里试，我们自己也在上面干活。代码现在是私有的，以后会开源。">The newest techniques are tried here first, and it is where we do our own work. The code is private today and is to be open-sourced later.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="node">
+    <h2 data-zh="组织节点：全团队共用的一台">The organization node: one machine the whole team shares</h2>
+    <p data-zh="组织节点是一个独立运行的程序，主体是 Agent24O。模型和知识库由它通过标准接口调用，每一块都能换。这是设计，组织节点还没有做出来；下面的标记说的是每个部分今天的情况。">The organization node is a program of its own, with Agent24O as its core. It calls the models and the knowledge base through standard interfaces, so each part can be replaced. This is the design, and the node has not been built; the labels show where each part stands today.</p>
+    <div class="node">
+      <div class="box ">
+        <span class="chip part" data-zh="部分">Partly</span>
+        <h3 data-zh="大家从这里进来">How people reach it</h3>
+        <p data-zh="桌面客户端已经有了。聊天软件先做 LINE，还没有。">The desktop client exists. LINE comes first among chat apps, and is not built yet.</p>
+      </div>
+      <div class="wire" aria-hidden="true"></div>
+      <div class="box core">
+        <span class="chip part" data-zh="部分">Partly</span>
+        <h3 data-zh="Agent24O（主体程序）">Agent24O (the core program)</h3>
+        <p data-zh="要管成员和权限、智能体和技能、定时任务、对外发送前的确认、记录和备份。今天只有它的基础部分，在个人电脑上运行，只服务一个人；成员权限和整机备份还没有。">It will look after members and access, agents and skills, scheduled tasks, approval before anything is sent out, records and backups. Today only its base exists: it runs on a personal computer and serves one person, without member access or whole-machine backup.</p>
+      </div>
+      <div class="wire" aria-hidden="true"></div>
+      <div class="parts">
+      <div class="box ">
+        <span class="chip part" data-zh="部分">Partly</span>
+        <h3 data-zh="iDoris">iDoris</h3>
+        <p data-zh="本地模型和数据保护。所有模型调用都从它走。单机已经能用，数据保护做了一部分。">Local models and data protection. Every model call goes through it. It works on one machine today; data protection is partly done.</p>
+      </div>
+      <div class="box ">
+        <span class="chip part" data-zh="部分">Partly</span>
+        <h3 data-zh="知识库">Knowledge base</h3>
+        <p data-zh="解析文件、检索、给出处。用开源的 WeKnora，客户端已经能连接，还没有装进节点一起跑过。">Reads files, searches them and shows sources. We use the open-source WeKnora. The client can already connect to it; it has not been run as part of a node yet.</p>
+      </div>
       </div>
     </div>
   </section>
@@ -275,6 +307,26 @@
 
     <h3 class="sub" data-zh="打算怎么收费">How we plan to charge</h3>
     <p data-zh="年费按组织规模分三档，同一档里人多人少不加钱，也不按请求次数收。价格还没有定。">A yearly fee in three tiers by organization size. Within a tier, more people do not cost more, and we do not charge per request. Prices are not set yet.</p>
+    <p data-zh="<b>我们打算让你不续费也能继续用。</b>到期后停止更新、异地备份、远程访问和支持；软件照常运行，不锁功能。完整带走数据也是目标，它要等整机备份和记忆导出做完，这两项今天都还没有。"><b>We plan for it to keep working if you do not renew.</b> Updates, off-site backup, remote access and support stop. The software goes on running and no feature is locked. Taking all your data with you is also a goal. It depends on whole-machine backup and memory export, and neither exists today.</p>
+    <h3 class="sub" data-zh="打算怎么分工">Who does what (planned)</h3>
+    <div class="grid two">
+      <div class="card">
+        <h3 data-zh="我们负责">We take care of</h3>
+        <ul>
+          <li data-zh="更新、备份、恢复演练">Updates, backups and restore drills</li>
+          <li data-zh="安装、接入、培训">Installation, connection and training</li>
+          <li data-zh="成员和权限的管理工具，外发开关和记录">Tools for members and access, the switch for sending out, and the record of it</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 data-zh="你的组织负责">Your organization takes care of</h3>
+        <ul>
+          <li data-zh="决定哪些资料放进来，谁能看什么">Decide what goes in and who can see what</li>
+          <li data-zh="指定一位负责人，保管恢复密钥">Name one person in charge, who keeps the recovery key</li>
+          <li data-zh="出业务题，判断答案对不对">Provide the test questions and judge the answers</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="roadmap">
@@ -307,19 +359,23 @@
       </li>
     </ol>
     <div class="card first">
-      <h3 data-zh="第一阶段的三个重心">What we focus on in stage one</h3>
+      <h3 data-zh="第一阶段的四个重心">What we focus on in stage one</h3>
       <ul class="marks focus">
         <li>
+          <span class="chip none" data-zh="没有">Not built</span>
+          <div><b data-zh="让组织节点跑起来">Get the organization node running</b><p data-zh="Agent24O 作为独立程序运行，接上 iDoris 和知识库。先由我们自己的团队每天在上面干活。">Agent24O runs as a program of its own, connected to iDoris and the knowledge base. Our own team works on it every day first.</p></div>
+        </li>
+        <li>
           <span class="chip part" data-zh="部分">Partly</span>
-          <div><b data-zh="把数据保护做完，接上 Agent24">Finish data protection and connect it to Agent24</b><p data-zh="设计已定稿，默认不出本机和规则检测已上线。还差：换成占位符再外发、用本地模型识别人名和地址、管理员开关、外发记录，以及 Agent24 一侧的接入。">The design is final. Staying on the local machine by default and rule-based detection are live. Still to do: placeholders before sending out, recognising names and addresses with a local model, the administrator switch, a record of what went out, and the Agent24 side.</p></div>
+          <div><b data-zh="把数据保护接到节点上">Connect data protection to the node</b><p data-zh="设计已定稿，默认不出本机和规则检测已上线。还差：换成占位符再外发、用本地模型识别人名和地址、管理员开关、外发记录，以及节点的接入。">The design is final. Staying on the local machine by default and rule-based detection are live. Still to do: placeholders before sending out, recognising names and addresses with a local model, the administrator switch, a record of what went out, and connecting the node.</p></div>
         </li>
         <li>
           <span class="chip none" data-zh="没有">Not built</span>
-          <div><b data-zh="做出组织节点的最小版本">Build the smallest working organization node</b><p data-zh="一台放在公司里、全团队共用的机器。先由我们自己的团队每天在上面干活。">One machine in the office that the whole team shares. Our own team will work on it every day first.</p></div>
+          <div><b data-zh="补上 LINE 和整机备份恢复">Add LINE, and backup and restore for the whole machine</b><p data-zh="让人用每天在用的聊天软件就能问；机器坏了，换一台能恢复。">People can ask from the chat app they already use, and if the machine breaks, another one can take over.</p></div>
         </li>
         <li>
           <span class="chip none" data-zh="没开始">Not started</span>
-          <div><b data-zh="把我们自己的一段业务搬上去">Move a piece of our own business onto it</b><p data-zh="从头到尾跑通一段真实业务，从中做出第一批可复用的模块，把工作步骤写成文。">Run one real piece of work from start to finish, turn it into the first reusable modules, and write down the working steps.</p></div>
+          <div><b data-zh="搬一条我们自己的业务">Move one piece of our own business onto it</b><p data-zh="先搬托管业务的客户询盘和工单，只搬这一条。从中做出第一批可复用的模块，把工作步骤写成文。">We start with customer enquiries and support tickets from our hosting business, and only that. It gives us the first reusable modules and written working steps.</p></div>
         </li>
       </ul>
     </div>
@@ -328,7 +384,7 @@
         <h3 data-zh="同时在第一阶段要做的">Also part of stage one</h3>
         <ul class="marks">
           <li><span class="chip none" data-zh="没有">Not built</span><span data-zh="推荐硬件清单第一版：Apple 和 NVIDIA 各一档，自己实测。">First list of recommended hardware: one Apple and one NVIDIA option, tested by us.</span></li>
-          <li><span class="chip none" data-zh="没开始">Not started</span><span data-zh="月度体检：先在我们自己的节点上手工做。">Monthly check-up: done by hand on our own node first.</span></li>
+          <li><span class="chip none" data-zh="没开始">Not started</span><span data-zh="月度体检：先在我们自己的节点上手工做，内容是重跑一遍业务题。">Monthly check-up: done by hand on our own node first, by running our set of test questions again.</span></li>
         </ul>
       </div>
       <div class="card">
@@ -337,9 +393,33 @@
           <li data-zh="团队连续四周每天使用组织节点。">Our team has used the organization node every day for four weeks in a row.</li>
           <li data-zh="一段真实业务从头到尾在节点上跑通，换一个人能接手。">One real piece of work runs on the node from start to finish, and someone else can take it over.</li>
           <li data-zh="含敏感内容的请求，要么留在本机，要么脱敏后外发，都有记录可查。">Requests with sensitive content either stay on the local machine or go out with the sensitive parts removed, and there is a record of each.</li>
+          <li data-zh="用 20 到 40 道真实业务题验收：引用对得上原文；撤掉权限后立刻看不到；改动前后能逐题对比。">It passes 20 to 40 real questions from our work: sources match the original text, access that is removed stops at once, and results before and after a change can be compared one by one.</li>
+          <li data-zh="做过一次整机恢复，数据完整。">The whole machine has been restored once with all its data.</li>
         </ul>
       </div>
     </div>
+    <h3 class="sub" data-zh="节点还要补的能力">What the node still needs</h3>
+    <p data-zh="我们对照同类产品逐项检查了自己，缺的都排进了计划。">We checked ourselves item by item against similar products. Everything missing is in the plan.</p>
+    <table class="status">
+      <thead><tr>
+        <th data-zh="能力">Capability</th><th data-zh="今天">Today</th><th data-zh="哪个阶段做">Stage</th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row" data-zh="全团队共用一台">One machine for the whole team</th><td><span class="chip none" data-zh="没有">Not built</span></td><td data-zh="第一阶段">Stage 1</td></tr>
+        <tr><th scope="row" data-zh="成员、角色，按人控制能看什么">Members, roles, and control over who can see what</th><td><span class="chip none" data-zh="没有">Not built</span></td><td data-zh="第一阶段">Stage 1</td></tr>
+        <tr><th scope="row" data-zh="PDF、Word、Excel 放进知识库">PDF, Word and Excel in the knowledge base</th><td><span class="chip none" data-zh="没有">Not built</span></td><td data-zh="第一阶段">Stage 1</td></tr>
+        <tr><th scope="row" data-zh="回答附出处，只列真正读过的段落">Answers with sources, listing only passages actually read</th><td><span class="chip part" data-zh="部分">Partly</span></td><td data-zh="第一阶段">Stage 1</td></tr>
+        <tr><th scope="row" data-zh="在 LINE 里使用">Use from LINE</th><td><span class="chip none" data-zh="没有">Not built</span></td><td data-zh="第一阶段">Stage 1</td></tr>
+        <tr><th scope="row" data-zh="整机备份和恢复">Backup and restore for the whole machine</th><td><span class="chip none" data-zh="没有">Not built</span></td><td data-zh="第一阶段">Stage 1</td></tr>
+        <tr><th scope="row" data-zh="业务题集，改动前后对比">A set of test questions, compared before and after a change</th><td><span class="chip part" data-zh="部分">Partly</span></td><td data-zh="第一阶段">Stage 1</td></tr>
+        <tr><th scope="row" data-zh="查看和导出操作记录">View and export the activity record</th><td><span class="chip part" data-zh="部分">Partly</span></td><td data-zh="第一阶段">Stage 1</td></tr>
+        <tr><th scope="row" data-zh="只读查询数据库，附上查询语句">Read-only database queries, with the query shown</th><td><span class="chip none" data-zh="没有">Not built</span></td><td data-zh="第二阶段">Stage 2</td></tr>
+        <tr><th scope="row" data-zh="把记忆整体拷走">Take the whole memory with you</th><td><span class="chip none" data-zh="没有">Not built</span></td><td data-zh="第二阶段">Stage 2</td></tr>
+        <tr><th scope="row" data-zh="有变化才唤醒智能体">Wake an agent only when something changes</th><td><span class="chip none" data-zh="没有">Not built</span></td><td data-zh="第二阶段">Stage 2</td></tr>
+        <tr><th scope="row" data-zh="同时跟进几件事">Follow several matters at the same time</th><td><span class="chip none" data-zh="没有">Not built</span></td><td data-zh="第三阶段">Stage 3</td></tr>
+        <tr><th scope="row" data-zh="伙伴用自己的品牌提供">Partners offer it under their own brand</th><td><span class="chip none" data-zh="没有">Not built</span></td><td data-zh="第四阶段">Stage 4</td></tr>
+      </tbody>
+    </table>
     <h3 class="sub" data-zh="后面三个阶段怎样算做完">When the later stages are done</h3>
     <dl class="offers">
       <div>
@@ -355,7 +435,7 @@
         <dd data-zh="伙伴独立完成一家交付，我们没有到场。">A partner completes one delivery without us being there.</dd>
       </div>
     </dl>
-    <p data-zh="第二阶段有一条硬条件：数据保护，以及节点的更新、加密异地备份、远程访问、故障响应没有做完，就不收年费，只做一次性收费的示范。">One firm rule for stage two: until data protection and the node's updates, encrypted off-site backup, remote access and fault response are finished, we take no yearly fees and only do demonstrations for a one-time fee.</p>
+    <p data-zh="第二阶段每一家都先和客户一起定 20 到 40 道真实业务题，用它验收，之后也用它做月度体检。另有一条硬条件：数据保护，以及节点的更新、加密异地备份、远程访问、故障响应没有做完，就不收年费，只做一次性收费的示范。">For every organization in stage two, we first agree on 20 to 40 real questions from its work. They are used for acceptance, and later for the monthly check-up. There is also one firm rule: until data protection and the node's updates, encrypted off-site backup, remote access and fault response are finished, we take no yearly fees and only do demonstrations for a one-time fee.</p>
   </section>
 
   <section id="status">
@@ -418,6 +498,8 @@
       <li><b>Pilothouse</b><span data-zh="现在是私有的，以后会开源。">Private today, to be open-sourced later.</span></li>
       <li><b data-zh="主机管理端">Host-management console</b><span data-zh="不开源。这是我们自己运营用的，不装在你的机器上。">Not open source. We use it for our own operations; it is not installed on your machines.</span></li>
     </ul>
+    <h3 class="sub" data-zh="我们用了谁的，向谁学习">What we build on, and who we learn from</h3>
+    <p data-zh="知识库用的是腾讯开源的 <a href=&quot;https://github.com/Tencent/WeKnora&quot;>WeKnora</a>。产品设计上，我们认真学习了 <a href=&quot;https://apemind.ai/&quot;>ApeMind</a> 和开源的 <a href=&quot;https://github.com/earayu/Mingle&quot;>Mingle</a>：前者怎么做到回答有出处、权限可控、效果可对比，后者怎么让一个智能体长期记事、同时跟进几件事。">The knowledge base is <a href="https://github.com/Tencent/WeKnora">WeKnora</a>, open-sourced by Tencent. For product design we have studied <a href="https://apemind.ai/">ApeMind</a> and the open-source <a href="https://github.com/earayu/Mingle">Mingle</a>: how the first gives sources, controls access and compares results, and how the second lets one agent remember over time and follow several matters at once.</p>
   </section>
 
   <section id="contact">

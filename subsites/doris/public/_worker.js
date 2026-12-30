@@ -19,13 +19,8 @@ export function alwaysGated(url) {
   return segments.includes('internal') || segments[0] === 'auth'
 }
 
-// 2026-12-30 起域名改为 agent24.idoris.ai；旧域名上的任何请求都原路径跳到新域名，不在旧域名上发起登录。
-const OLD_HOST = 'doris.idoris.ai'
-
 export default {
   fetch(request, env) {
-    const url = new URL(request.url)
-    if (url.hostname === OLD_HOST) return Response.redirect('https://agent24.idoris.ai' + url.pathname + url.search, 301)
     if (env.SITE_PUBLIC === 'true' && !alwaysGated(request.url)) return env.ASSETS.fetch(request)
     return gate(request, env)
   },

@@ -62,13 +62,3 @@ test('public site: /auth/ still goes to the gate, so sign-in for /internal/ work
   const page = await worker.fetch(get('/authors/'), env({ SITE_PUBLIC: 'true' }))
   assert.equal(await page.text(), 'page')
 })
-
-test('the old domain redirects to the new one with the same path, signed in or not, public or not', async () => {
-  for (const flag of ['true', 'false']) {
-    for (const path of ['/', '/internal/data-protection/', '/auth/callback?code=x&state=y', '/site.css']) {
-      const res = await worker.fetch(new Request('https://doris.idoris.ai' + path), env({ SITE_PUBLIC: flag }))
-      assert.equal(res.status, 301, path)
-      assert.equal(res.headers.get('location'), 'https://agent24.idoris.ai' + path)
-    }
-  }
-})

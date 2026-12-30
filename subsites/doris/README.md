@@ -1,6 +1,6 @@
 # agent24.idoris.ai · Agent24 介绍页
 
-域名 2026-12-30 从 doris.idoris.ai 改为 agent24.idoris.ai；旧域名仍挂在同一个 Pages 项目上，只做 301 跳转。目录名和 Pages 项目名（`idoris-doris`）没有改。
+域名 2026-12-30 从 doris.idoris.ai 改为 agent24.idoris.ai；旧域名已删除，不再解析。目录名和 Pages 项目名（`idoris-doris`）没有改。
 
 对外介绍页：使命、Agent24 的产品定位、数据保护、硬件、怎么合作、今天有什么没有什么、开源仓库。对外产品名只用 Agent24，里面的大脑叫 iDoris；Doris 是吉祥物，不是产品名。英文和中文两种语言。页面内容按「可以随时公开」写，发布前先登录才能看。
 

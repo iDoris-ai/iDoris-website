@@ -1,6 +1,6 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  // Cloudflare Pages 项目 idoris-doris，自定义域名 agent24.idoris.ai（旧域名 doris.idoris.ai 仍挂着，只跳转到新域名）。
+  // Cloudflare Pages 项目 idoris-doris，自定义域名 agent24.idoris.ai。
   // 发布：pnpm exec wrangler pages deploy --cwd subsites/doris（在仓库根目录运行）。
   "name": "idoris-doris",
   "pages_build_output_dir": "./public",
