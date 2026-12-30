@@ -101,6 +101,14 @@ h3.sub { margin:32px 0 14px; font-size:16px; }
 .layer.lower .label { color:#C9C6C0; }
 .card.line { margin-bottom:16px; }
 
+/* 组织节点结构 */
+.node { display:grid; grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr) 28px minmax(0,1.25fr); align-items:center; margin:24px 0 0; }
+.box { padding:16px 18px; background:var(--card); border:1px solid var(--line); }
+.box h3 { margin:12px 0 6px; }
+.box p { margin:0; font-size:14px; color:var(--dim); }
+.box.core { border:2px solid var(--red); }
+.parts { display:grid; gap:14px; }
+
 /* 数据保护 */
 .card.first { border-left:4px solid var(--red); margin-bottom:16px; }
 .marks { list-style:none; padding:0; }
@@ -161,6 +169,7 @@ figcaption .chip { flex:none; }
   .marks li { grid-template-columns:1fr; gap:6px; }
   .scene { grid-template-columns:1fr; }
   .devices { grid-template-columns:1fr; }
+  .node { grid-template-columns:1fr; }
   .wire { width:0; height:24px; margin:0 0 0 46px; border-top:0; border-left:2px solid var(--ink); }
   .gate { transform:none; margin-left:66px; padding:16px 0 16px 14px; border-top:0; border-left:2px dashed var(--muted); }
   figcaption { flex-direction:column; gap:8px; }
