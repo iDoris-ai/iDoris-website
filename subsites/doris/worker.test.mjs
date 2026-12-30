@@ -33,3 +33,22 @@ test('gated and misconfigured: nothing is served', async () => {
   const res = await worker.fetch(get('/'), env({ GATE_SESSION_SECRET: undefined }))
   assert.equal(res.status, 500)
 })
+
+test('/internal/ stays behind sign-in even when the site is public', async () => {
+  for (const path of ['/internal', '/internal/', '/internal/data-protection/', '/internal/data-protection/page.css', '/Internal/data-protection/', '//internal/data-protection/', '/%69nternal/data-protection/', '/internal%2Fdata-protection/', '/\\internal/x', '/internal/%E0%A4%A']) {
+    const res = await worker.fetch(get(path), env({ SITE_PUBLIC: 'true' }))
+    assert.notEqual(res.status, 200, path)
+    assert.notEqual(await res.text(), 'page', path)
+  }
+  const res = await worker.fetch(get('/internal/data-protection/'), env({ SITE_PUBLIC: 'true' }))
+  assert.equal(res.status, 302)
+  assert.match(res.headers.get('location'), /\/auth\/notice\?return=%2Finternal%2Fdata-protection%2F$/)
+  const open = await worker.fetch(get('/internals-of-agent24/'), env({ SITE_PUBLIC: 'true' }))
+  assert.equal(await open.text(), 'page')
+})
+
+test('public site with the secret missing: public pages still load, /internal/ serves nothing', async () => {
+  const e = env({ SITE_PUBLIC: 'true', GATE_SESSION_SECRET: undefined })
+  assert.equal((await worker.fetch(get('/'), e)).status, 200)
+  assert.equal((await worker.fetch(get('/internal/data-protection/'), e)).status, 500)
+})
