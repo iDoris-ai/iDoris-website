@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title data-zh="Doris · 企业大脑">Doris · An organization's own brain</title>
+<meta name="description" content="Doris helps small and mid-size organizations build a brain of their own. It is in development; we use it ourselves first." data-zh="Doris 帮助中小组织建立自己的企业大脑。还在开发中，我们先自己用。">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><b>i</b>DORIS <span>/ Doris</span></a>
+    <nav>
+      <a href="#system" data-zh="产品体系">Products</a>
+      <a href="#today" data-zh="现状">Status</a>
+      <a href="#open" data-zh="开源">Open source</a>
+      <a href="#build" data-zh="怎么做">How we build</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="notice" data-zh="<b>开发中，尚未发布。</b>我们还在开发和探索，先在自己公司里用。下面写的「已发布」可以下载试用，其余都还没做完。"><b>In development, not launched.</b> We are still building and exploring, and we use it inside our own company first. What is marked “Released” below can be downloaded and tried. Everything else is unfinished.</p>
+    <h1 data-zh="帮中小组织建立<br>自己的企业大脑。">A brain of its own<br>for every small organization.</h1>
+    <p class="lede" data-zh="企业大脑是一个接入企业数据和流程的智能体。它在日常工作中积累经验，沉淀为企业自己拥有的知识、规则和技能，越用越强。">An organization's brain is an agent connected to its data and its processes. It gathers experience in daily work and keeps it as knowledge, rules and skills the organization owns, so it gets better with use.</p>
+    <p class="lede" data-zh="它不是一个另外登录的后台。每个人在自己电脑上装一个 <b>Agent24</b>：一个人用，它是个人助手；连上公司，就多出公司的知识、任务和同事。">It is not one more admin console to sign in to. Each person installs <b>Agent24</b> on their own computer. Used alone, it is a personal assistant. Connected to the company, it also carries the company's knowledge, tasks and colleagues.</p>
+  </section>
+
+  <section id="path">
+    <h2 data-zh="三步：拥有，学习，改进">Three steps: own, learn, improve</h2>
+    <div class="grid three">
+      <div class="card">
+        <h3>01 · Own</h3>
+        <p data-zh="先把企业的信息和流程理清楚：有哪些系统、数据在哪、一件事怎样从头办到尾。没有信息化基础的企业，要先补这一步。">First get the organization's information and processes in order: which systems exist, where the data lives, how a piece of work goes from start to finish. An organization with no digital records has to do this first.</p>
+      </div>
+      <div class="card">
+        <h3>02 · Learn</h3>
+        <p data-zh="建立企业知识库，把每天工作里的判断和依据持续沉淀下来，再从中分析和发现规律。">Build the organization's knowledge base, keep adding the decisions and reasons from daily work, then analyse them and find patterns.</p>
+      </div>
+      <div class="card">
+        <h3>03 · Improve</h3>
+        <p data-zh="根据实际结果，一轮一轮改进业务流程，尝试新的解决办法。每次改动都对照改之前的结果。">Improve the processes round by round from real results, and try new solutions. Each change is compared with the result before it.</p>
+      </div>
+    </div>
+    <p class="small" data-zh="沉淀下来的知识和技能保存在使用者自己的设备上，归企业自己所有。">The knowledge and skills are kept on the user's own devices and belong to the organization.</p>
+  </section>
+
+  <section id="system">
+    <h2 data-zh="产品体系">Products</h2>
+    <div class="scroll"><table>
+      <thead><tr>
+        <th data-zh="产品">Product</th><th data-zh="给谁用">For</th><th data-zh="做什么">What it does</th><th data-zh="状态">Status</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Agent24</b><br><span class="small" data-zh="客户端">client</span></td>
+          <td data-zh="每一位员工">Every member of staff</td>
+          <td data-zh="装在自己电脑上的 AI 助手：对话、定时任务、文档处理、技能、个人知识库。定时任务要对外发的消息先存成草稿，等人批准。">An AI assistant on your own computer: chat, scheduled tasks, document handling, skills and a personal knowledge base. A message that a scheduled task wants to send out is saved as a draft until a person approves it.</td>
+          <td><span class="chip ok" data-zh="已发布">Released</span></td>
+        </tr>
+        <tr>
+          <td><b>Agent24</b><br><span class="small" data-zh="组织端">organization side</span></td>
+          <td data-zh="团队和企业">Teams and companies</td>
+          <td data-zh="运行在企业常开设备上：共享知识、权限、任务接力。有了它，多个人的 Agent24 才连成一个企业大脑。">Runs on a device the company keeps switched on: shared knowledge, permissions, handing tasks between people. It is what joins several people's Agent24 into one brain.</td>
+          <td><span class="chip plan" data-zh="设计中">In design</span></td>
+        </tr>
+        <tr>
+          <td><b>iDoris</b><br><span class="small" data-zh="模型网关">model gateway</span></td>
+          <td data-zh="Agent24 内置">Built into Agent24</td>
+          <td data-zh="所有模型请求都经过它，由它决定用哪个模型。现在用本机模型。">Every model request goes through it, and it decides which model answers. Today it uses models on the local machine.</td>
+          <td><span class="chip ok" data-zh="已发布">Released</span></td>
+        </tr>
+        <tr>
+          <td><b>Pilothouse</b></td>
+          <td data-zh="开发者和初创团队">Developers and startup teams</td>
+          <td data-zh="直接操作远程的 AI 工作环境。我们自己也用它做开发。">Direct control of a remote AI working environment. We use it for our own development.</td>
+          <td><span class="chip ok" data-zh="在用">In use</span></td>
+        </tr>
+      </tbody>
+    </table></div>
+    <p class="small" data-zh="软件是主体，硬件可选：可以用自己的电脑和服务器，不绑定某一家模型或硬件供应商。">Software comes first and hardware is optional: you can use your own computers and servers, and nothing is tied to one model or hardware vendor.</p>
+  </section>
+
+  <section id="today">
+    <h2 data-zh="今天做到的，和还没做到的">What works today, and what does not yet</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3 data-zh="做到了">Works</h3>
+        <ul>
+          <li data-zh="Agent24 v0.7.15（2026 年 12 月 28 日），支持 macOS（Apple 芯片）和 Linux。">Agent24 v0.7.15 (28 December 2026) for macOS on Apple silicon and for Linux.</li>
+          <li data-zh="用本机模型对话。需要另外安装 oMLX 并放好模型。">Chat with a model on the local machine. This needs oMLX and a model installed separately.</li>
+          <li data-zh="技能可以导入、启用和回滚。">Skills can be imported, switched on and rolled back.</li>
+          <li data-zh="对话里用过受限资料后，联网和命令工具会停用。">After a conversation has used restricted material, web access and command tools are switched off.</li>
+          <li data-zh="提炼知识条目时会脱敏。">Knowledge entries are redacted when they are extracted.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 data-zh="还没做到">Not yet</h3>
+        <ul>
+          <li data-zh="组织端：只有设计，还没有实现。现在的 Agent24 是单人使用的。">The organization side: designed, not built. Agent24 today is for one person.</li>
+          <li data-zh="把请求发给外部模型之前自动脱敏。">Automatic redaction before a request goes to an outside model.</li>
+          <li data-zh="连接 CRM、ERP 等业务系统。">Connections to business systems such as CRM and ERP.</li>
+          <li data-zh="从运行记录里自动沉淀经验。现在知识靠人工提炼。">Learning from run records automatically. Knowledge is extracted by hand today.</li>
+          <li data-zh="用企业数据训练专属的小模型。">Training a small model on an organization's own data.</li>
+          <li data-zh="Windows 版本，以及长时间连续运行的测试。">A Windows version, and tests of long continuous running.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="open">
+    <h2 data-zh="开源">Open source</h2>
+    <p data-zh="Agent24 和 iDoris 的代码公开，使用 Apache-2.0 许可证。可以自己下载、阅读、修改和部署。">The code of Agent24 and iDoris is public under the Apache-2.0 licence. You can download it, read it, change it and run it yourself.</p>
+    <p class="links">
+      <a href="https://github.com/iDoris-ai/Agent24">github.com/iDoris-ai/Agent24</a>
+      <a href="https://github.com/iDoris-ai/Agent24/releases" data-zh="Agent24 下载">Agent24 releases</a>
+      <a href="https://github.com/iDoris-ai/iDoris">github.com/iDoris-ai/iDoris</a>
+    </p>
+    <p class="small" data-zh="我们打算靠服务获得收入，不靠软件授权：企业需要有人帮忙梳理流程、搭建和持续改进时，由我们来做。具体的服务内容还没有确定。">We intend to earn from services and not from software licences: when an organization wants help with mapping its processes, setting things up and improving them over time, we do that work. The details of the service are not settled yet.</p>
+  </section>
+
+  <section id="build">
+    <h2 data-zh="我们怎么做">How we build</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3 data-zh="先自己用">We use it first</h3>
+        <p data-zh="第一个用这套东西的组织是我们自己。自己用得不顺的功能，不交给别人。">The first organization to use this is our own. A feature that does not work well for us is not handed to anyone else.</p>
+      </div>
+      <div class="card">
+        <h3 data-zh="先诊断，再动手">Diagnose first</h3>
+        <p data-zh="先弄清楚哪条流程最费人、数据在哪、谁能拍板，再决定 AI 该不该介入。有些问题不适合用 AI 解决，我们会直接说。">We first find out which process costs the most effort, where the data is and who decides, and only then whether AI should be involved. Some problems are not suited to AI, and we say so.</p>
+      </div>
+      <div class="card">
+        <h3 data-zh="人来决定">People decide</h3>
+        <p data-zh="对外发出的内容和重要的经营决定，由人确认。AI 起草、查依据、列出待确认的事项。">Anything sent outside the company and any important business decision is confirmed by a person. The AI drafts, finds the sources and lists what still needs a decision.</p>
+      </div>
+      <div class="card">
+        <h3 data-zh="AI 不是万能的">AI is not a cure-all</h3>
+        <p data-zh="AI 能优化流程、帮忙找方向，但改变不了一个行业本身的处境。我们不承诺它能解决所有问题。">AI can improve a process and help find a direction. It cannot change the situation of a whole industry. We do not promise it solves every problem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 data-zh="联系">Contact</h2>
+    <p data-zh="想了解进展或一起试用，请写信给 <a href=&quot;mailto:jason@idoris.ai&quot;>jason@idoris.ai</a>。">To follow our progress or try it with us, write to <a href="mailto:jason@idoris.ai">jason@idoris.ai</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-zh="Doris 是 iDoris 的产品线。">Doris is a product line of iDoris.</span>
+    <a href="https://idoris.ai">idoris.ai</a>
+  </div>
+</footer>
+<script src="/site.js"></script>
+</body>
+</html>
