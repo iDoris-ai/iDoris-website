@@ -1,4 +1,4 @@
-/* doris.idoris.ai：沿用官网的米白底、红色和字体，全部左对齐。 */
+/* agent24.idoris.ai：沿用官网的米白底、红色和字体，全部左对齐。 */
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 :root { --bg:#F4F1EC; --card:#FFFFFF; --ink:#09090C; --dim:#3A3942; --muted:#4E4D57; --line:rgba(9,9,12,.14); --red:#B3261E; --green:#1F6B3A; --amber:#8A5A00;
   --display:"Fraunces",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --han:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif; }
