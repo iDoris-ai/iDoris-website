@@ -1,0 +1,48 @@
+/* doris.idoris.ai：沿用官网的米白底、红色和字体，全部左对齐。 */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root { --bg:#F4F1EC; --card:#FFFFFF; --ink:#09090C; --dim:#3A3942; --muted:#4E4D57; --line:rgba(9,9,12,.14); --red:#B3261E; --green:#1F6B3A; --amber:#8A5A00;
+  --display:"Fraunces",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --han:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.7 var(--mono),var(--han); -webkit-text-size-adjust:100%; }
+.wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+a { color:var(--red); }
+.top { position:sticky; top:0; background:rgba(244,241,236,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); z-index:5; }
+.bar { display:flex; align-items:center; gap:22px; min-height:56px; flex-wrap:wrap; padding-top:8px; padding-bottom:8px; }
+.brand { font-weight:600; letter-spacing:.02em; color:var(--ink); text-decoration:none; }
+.brand b { color:var(--red); font-weight:600; }
+.brand span { color:var(--muted); font-weight:400; }
+.top nav { display:flex; gap:18px; flex-wrap:wrap; margin-right:auto; }
+.top nav a { color:var(--dim); text-decoration:none; font-size:13px; }
+.top nav a:hover { color:var(--red); }
+.lang { display:flex; border:1px solid var(--line); }
+.lang button { font:inherit; font-size:12px; padding:4px 10px; border:0; background:none; color:var(--muted); cursor:pointer; }
+.lang button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+section { padding:44px 0; border-bottom:1px solid var(--line); }
+.hero { padding-top:36px; }
+.notice { margin:0 0 30px; padding:14px 16px; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--red); font-size:14px; max-width:78ch; }
+h1 { font:600 clamp(32px,5.2vw,54px)/1.12 var(--display),var(--han); margin:0 0 22px; letter-spacing:-.01em; }
+h2 { font:600 26px/1.25 var(--display),var(--han); margin:0 0 20px; }
+h3 { font:600 15px/1.4 var(--mono),var(--han); margin:0 0 8px; }
+p { margin:0 0 14px; max-width:74ch; }
+.lede { font-size:17px; color:var(--dim); }
+.small { font-size:13px; color:var(--muted); }
+.grid { display:grid; gap:16px; margin-bottom:16px; }
+.grid.three { grid-template-columns:repeat(3,1fr); }
+.grid.two { grid-template-columns:repeat(2,1fr); }
+.card { background:var(--card); border:1px solid var(--line); padding:18px 20px; }
+.card p:last-child, .card ul { margin-bottom:0; }
+ul { margin:0; padding-left:1.2em; }
+li { margin:6px 0; }
+.scroll { overflow-x:auto; margin-bottom:14px; }
+table { border-collapse:collapse; width:100%; min-width:680px; background:var(--card); border:1px solid var(--line); }
+th, td { text-align:left; vertical-align:top; padding:12px 14px; border-bottom:1px solid var(--line); font-size:14px; }
+th { font-weight:600; font-size:12px; color:var(--muted); letter-spacing:.04em; }
+tr:last-child td { border-bottom:0; }
+.chip { display:inline-block; white-space:nowrap; font-size:12px; font-weight:600; padding:2px 8px; border:1px solid currentColor; }
+.chip.ok { color:var(--green); }
+.chip.plan { color:var(--amber); }
+.links { display:flex; gap:10px 22px; flex-wrap:wrap; }
+footer { padding:30px 0 50px; font-size:12px; color:var(--muted); }
+footer .wrap { display:flex; gap:20px; flex-wrap:wrap; justify-content:space-between; }
+@media (max-width:760px) { .grid.three, .grid.two { grid-template-columns:1fr; } section { padding:34px 0; } }
