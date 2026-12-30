@@ -12,90 +12,102 @@
 <section class="first">
 <h1>数据保护（隐私分级与脱敏）</h1>
 <div class="notice">
-<p><b>对应设计文档 v0.5（iDoris 仓库 <code>docs/design/data-protection.md</code>）。Agent24 已确认 v0.3 的接口与分工，v0.5 新增的几点待它确认。还有一件事待创始人定：身份证号、银行卡号能不能脱敏后外发。</b></p>
+<p><b>对应设计文档 v1.0（定稿），见 iDoris 仓库 <code>docs/design/data-protection.md</code>。Agent24 已确认接口与分工。</b></p>
 <p>整套能力还没有上线。Agent24 一侧还没有接入：它现在从不发送 <code>X-iDoris-Privacy</code>，模型调用今天全部在本机处理。这一侧是单独一条线，排期未定。iDoris 先上线，不会改变 Agent24 用户的任何行为。</p>
 </div>
 <p class="lede">脱敏不是目的，也不是第一步。目标是既保护数据，又把业务做完：能本机做的本机做；本机做不好的，脱敏后借外部大模型做；脱不干净的，宁可不发。</p>
 <figure class="overview">
 <svg viewBox="0 0 1130 380" role="img" aria-labelledby="N1-t N1-d" class="wide">
 <title id="N1-t">总览：一件事怎么办完</title>
-<desc id="N1-d">先问敏感吗、允许出去吗。能本机做就本机做，这是正常的第一选择。本机做不好的，先换成占位符再发，外部模型只看到占位符，结果回到本机填回原值。脱不干净就不发，改在本机做。两条路都到用户拿到完整结果。</desc>
+<desc id="N1-d">先问本机做得好吗。做得好就在本机做，这是正常的第一选择。做不好的，再问敏感吗、允许出去吗；不允许出去的留在本机做，允许的先换成占位符再发，外部模型只看到占位符，结果回到本机填回原值。脱不干净就不发，也在本机做。两条路都到用户拿到完整结果。</desc>
 <defs><marker id="N1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-ink"/></marker><marker id="N1-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-red"/></marker><marker id="N1-out" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-out"/></marker></defs>
 <rect x="660" y="204" width="230" height="166" class="encl"/>
 <text x="775" y="194" class="t o2 out" text-anchor="middle">外部</text>
 <text x="10" y="24" class="t o2">内网／本机</text>
 <rect x="10" y="44" width="210" height="114" class="box b-on"/>
-<text x="115.0" y="83" class="t o1" text-anchor="middle">先问两件事</text>
-<text x="115.0" y="109" class="t o2" text-anchor="middle">敏感吗？</text>
-<text x="115.0" y="135" class="t o2" text-anchor="middle">允许出去吗？</text>
-<rect x="360" y="44" width="260" height="114" class="box b-on"/>
-<text x="490.0" y="96" class="t o1" text-anchor="middle">能本机做，就本机做</text>
-<text x="490.0" y="122" class="t o2" text-anchor="middle">正常的第一选择</text>
+<text x="115.0" y="108" class="t o1" text-anchor="middle">本机做得好吗？</text>
+<rect x="300" y="44" width="260" height="114" class="box b-on"/>
+<text x="430.0" y="96" class="t o1" text-anchor="middle">能本机做，就本机做</text>
+<text x="430.0" y="122" class="t o2" text-anchor="middle">正常的第一选择</text>
 <rect x="930" y="44" width="190" height="114" class="box b-end"/>
 <text x="1025.0" y="96" class="t o1" text-anchor="middle">用户拿到</text>
 <text x="1025.0" y="122" class="t o2" text-anchor="middle">完整结果</text>
-<rect x="360" y="230" width="260" height="114" class="box b-on"/>
-<text x="490.0" y="282" class="t o1" text-anchor="middle">先换成占位符</text>
-<text x="490.0" y="308" class="t o2" text-anchor="middle">再发出去</text>
+<rect x="10" y="230" width="210" height="114" class="box b-on"/>
+<text x="115.0" y="282" class="t o1" text-anchor="middle">敏感吗？</text>
+<text x="115.0" y="308" class="t o2" text-anchor="middle">允许出去吗？</text>
+<rect x="300" y="230" width="260" height="114" class="box b-on"/>
+<text x="430.0" y="282" class="t o1" text-anchor="middle">先换成占位符</text>
+<text x="430.0" y="308" class="t o2" text-anchor="middle">再发出去</text>
 <rect x="680" y="230" width="190" height="114" class="box b-ext"/>
 <text x="775.0" y="282" class="t o1" text-anchor="middle">外部模型处理</text>
 <text x="775.0" y="308" class="t o2" text-anchor="middle">只看到占位符</text>
-<path d="M220 101H358" class="ln ink bold" marker-end="url(#N1-ink)"/>
-<text x="289" y="90" class="t o2" text-anchor="middle">本机能做好</text>
-<path d="M620 101H928" class="ln ink bold" marker-end="url(#N1-ink)"/>
-<text x="774" y="90" class="t o2" text-anchor="middle">本机的结果</text>
-<path d="M115 158V287H358" class="ln out" marker-end="url(#N1-out)"/>
-<text x="127" y="276" class="t o2">本机做不好，才外发</text>
-<path d="M620 287H678" class="ln out thick" marker-end="url(#N1-out)"/>
-<path d="M490 230V160" class="ln red" marker-end="url(#N1-red)"/>
-<text x="502" y="200" class="t o2 red">脱不干净就不发</text>
+<path d="M220 90H298" class="ln ink bold" marker-end="url(#N1-ink)"/>
+<text x="258" y="79" class="t o2" text-anchor="middle">做得好</text>
+<path d="M560 101H928" class="ln ink bold" marker-end="url(#N1-ink)"/>
+<text x="744" y="90" class="t o2" text-anchor="middle">本机的结果</text>
+<path d="M115 158V228" class="ln out" marker-end="url(#N1-out)"/>
+<text x="127" y="200" class="t o2">做不好</text>
+<path d="M220 305H298" class="ln out" marker-end="url(#N1-out)"/>
+<text x="258" y="294" class="t o2" text-anchor="middle">允许</text>
+<path d="M220 256H260V134H298" class="ln red" marker-end="url(#N1-red)"/>
+<text x="272" y="200" class="t o2 red">不允许</text>
+<path d="M560 287H678" class="ln out thick" marker-end="url(#N1-out)"/>
+<path d="M450 230V160" class="ln red" marker-end="url(#N1-red)"/>
+<text x="462" y="200" class="t o2 red">脱不干净就不发</text>
 <path d="M870 287H1025V160" class="ln ink" marker-end="url(#N1-ink)"/>
 <text x="1037" y="226" class="t o2">回到本机，</text>
 <text x="1037" y="250" class="t o2">填回原值</text>
 </svg>
-<svg viewBox="0 0 340 636" role="img" aria-labelledby="N2-t N2-d" class="narrow">
+<svg viewBox="0 0 340 714" role="img" aria-labelledby="N2-t N2-d" class="narrow">
 <title id="N2-t">总览：一件事怎么办完（竖版）</title>
-<desc id="N2-d">先问敏感吗、允许出去吗。能本机做就本机做，这是正常的第一选择。本机做不好的，先换成占位符再发，外部模型只看到占位符，结果回到本机填回原值。脱不干净就不发，改在本机做。两条路都到用户拿到完整结果。</desc>
+<desc id="N2-d">先问本机做得好吗。做得好就在本机做，这是正常的第一选择。做不好的，再问敏感吗、允许出去吗；不允许出去的留在本机做，允许的先换成占位符再发，外部模型只看到占位符，结果回到本机填回原值。脱不干净就不发，也在本机做。两条路都到用户拿到完整结果。</desc>
 <defs><marker id="N2-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-ink"/></marker><marker id="N2-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-red"/></marker><marker id="N2-out" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-out"/></marker></defs>
-<rect x="5" y="8" width="330" height="84" class="box b-on"/>
-<text x="170.0" y="44" class="t o1" text-anchor="middle">先问两件事</text>
-<text x="170.0" y="70" class="t o2" text-anchor="middle">敏感吗？允许出去吗？</text>
-<path d="M60 92V138" class="ln ink bold" marker-end="url(#N2-ink)"/>
-<path d="M235 92V138" class="ln out" marker-end="url(#N2-out)"/>
-<text x="72" y="121" class="t o3">本机能做好</text>
-<text x="247" y="121" class="t o3">本机做不好</text>
-<rect x="5" y="140" width="130" height="330" class="box b-on"/>
-<text x="70" y="206" class="t o1" text-anchor="middle">能本机做，</text>
-<text x="70" y="232" class="t o1" text-anchor="middle">就本机做</text>
-<text x="70" y="262" class="t o2" text-anchor="middle">正常的</text>
-<text x="70" y="284" class="t o2" text-anchor="middle">第一选择</text>
-<text x="70" y="366" class="t o2 red" text-anchor="middle">脱不干净</text>
-<text x="70" y="390" class="t o2 red" text-anchor="middle">就不发，</text>
-<text x="70" y="414" class="t o2 red" text-anchor="middle">也在本机做</text>
-<rect x="175" y="140" width="160" height="90" class="box b-on"/>
-<text x="255.0" y="180" class="t o1" text-anchor="middle">换成占位符</text>
-<text x="255.0" y="206" class="t o2" text-anchor="middle">再发出去</text>
-<path d="M175 185H137" class="ln red" marker-end="url(#N2-red)"/>
-<path d="M255 230V318" class="ln out thick" marker-end="url(#N2-out)"/>
-<rect x="165" y="276" width="170" height="194" class="encl"/>
-<text x="327" y="298" class="t o3 out" text-anchor="end">外部</text>
-<rect x="175" y="320" width="150" height="120" class="box b-ext"/>
-<text x="250.0" y="374" class="t o1" text-anchor="middle">外部模型处理</text>
-<text x="250.0" y="400" class="t o2" text-anchor="middle">只看到占位符</text>
-<path d="M70 470V548" class="ln ink bold" marker-end="url(#N2-ink)"/>
-<path d="M255 440V548" class="ln ink" marker-end="url(#N2-ink)"/>
-<text x="247" y="498" class="t o3" text-anchor="end">回到本机，</text>
-<text x="247" y="520" class="t o3" text-anchor="end">填回原值</text>
-<rect x="5" y="550" width="330" height="76" class="box b-end"/>
-<text x="170.0" y="595" class="t o1" text-anchor="middle">用户拿到完整结果</text>
+<rect x="5" y="8" width="330" height="58" class="box b-on"/>
+<text x="170.0" y="44" class="t o1" text-anchor="middle">本机做得好吗？</text>
+<path d="M60 66V112" class="ln ink bold" marker-end="url(#N2-ink)"/>
+<path d="M240 66V112" class="ln out" marker-end="url(#N2-out)"/>
+<text x="72" y="95" class="t o3">做得好</text>
+<text x="252" y="95" class="t o3">做不好</text>
+<rect x="5" y="114" width="130" height="434" class="box b-on"/>
+<text x="70" y="196" class="t o1" text-anchor="middle">能本机做，</text>
+<text x="70" y="222" class="t o1" text-anchor="middle">就本机做</text>
+<text x="70" y="252" class="t o2" text-anchor="middle">正常的</text>
+<text x="70" y="274" class="t o2" text-anchor="middle">第一选择</text>
+<text x="70" y="376" class="t o2 red" text-anchor="middle">不允许出去，</text>
+<text x="70" y="400" class="t o2 red" text-anchor="middle">或脱不干净，</text>
+<text x="70" y="424" class="t o2 red" text-anchor="middle">也在本机做</text>
+<rect x="175" y="114" width="160" height="84" class="box b-on"/>
+<text x="255.0" y="150" class="t o1" text-anchor="middle">敏感吗？</text>
+<text x="255.0" y="176" class="t o2" text-anchor="middle">允许出去吗？</text>
+<path d="M175 156H137" class="ln red" marker-end="url(#N2-red)"/>
+<path d="M255 198V244" class="ln out" marker-end="url(#N2-out)"/>
+<text x="267" y="227" class="t o3">允许</text>
+<rect x="175" y="246" width="160" height="84" class="box b-on"/>
+<text x="255.0" y="282" class="t o1" text-anchor="middle">换成占位符</text>
+<text x="255.0" y="308" class="t o2" text-anchor="middle">再发出去</text>
+<path d="M175 288H137" class="ln red" marker-end="url(#N2-red)"/>
+<path d="M255 330V412" class="ln out thick" marker-end="url(#N2-out)"/>
+<rect x="165" y="372" width="170" height="176" class="encl"/>
+<text x="327" y="394" class="t o3 out" text-anchor="end">外部</text>
+<rect x="175" y="414" width="150" height="110" class="box b-ext"/>
+<text x="250.0" y="464" class="t o1" text-anchor="middle">外部模型处理</text>
+<text x="250.0" y="490" class="t o2" text-anchor="middle">只看到占位符</text>
+<path d="M70 548V626" class="ln ink bold" marker-end="url(#N2-ink)"/>
+<path d="M255 524V626" class="ln ink" marker-end="url(#N2-ink)"/>
+<text x="247" y="576" class="t o3" text-anchor="end">回到本机，</text>
+<text x="247" y="598" class="t o3" text-anchor="end">填回原值</text>
+<rect x="5" y="628" width="330" height="76" class="box b-end"/>
+<text x="170.0" y="673" class="t o1" text-anchor="middle">用户拿到完整结果</text>
 </svg>
-<figcaption>两条路都把事情办完。没有敏感内容、又允许出去的，不用替换，直接外发。这是设计好的样子：换成占位符和填回原值有代码，还没有接入。</figcaption>
+<figcaption>两条路都把事情办完。允许出去、又没有敏感内容的，不用替换，直接外发。这是设计好的样子：换成占位符和填回原值有代码，还没有接入。</figcaption>
 </figure>
-<h2 class="sub">创始人 2026-12-30 的三个决定</h2>
+<h2 class="sub">创始人 2026-12-30 的决定</h2>
 <ol>
 <li>脱敏外发由组织管理员按密钥／租户统一开启。默认是严格模式：敏感内容不出内网。</li>
 <li>语义识别用本机已加载的日常模型。只对要外发的请求跑，只能多标，不能少标。</li>
 <li>v0.8.0 发版后开始开发。</li>
+<li>证件号、银行卡号首版永远只拦，不脱敏外发。</li>
+<li>个人薪酬、人事处分、病历永远只在本机处理。这三类靠模型识别，会有漏报。</li>
 </ol>
 <h2 class="sub">现在做到哪一步</h2>
 <dl class="status">
@@ -114,13 +126,13 @@
 <figure>
 <p class="hint">左右滑动看全图</p>
 <div class="figscroll" tabindex="0" role="group" aria-label="一次请求怎么走">
-<svg viewBox="0 0 1130 1942" role="img" aria-labelledby="A-t A-d">
+<svg viewBox="0 0 1130 1970" role="img" aria-labelledby="A-t A-d">
 <title id="A-t">一次请求怎么走</title>
 <desc id="A-d">Agent24 只有在每份资料都是 Ordinary 且授权全覆盖时标 any 并带上目的地，否则标 local_only。iDoris 先看隐私级别，再看需不需要外部模型；不需要的由本机做完，这是正常的第一选择。需要的再查目的地、做规则扫描和模型扫描，然后判定。任何一步不通过都改为本机处理，结果照样交给用户。没有命中的原文外发，直接返回。可脱敏的换成占位符外发，回来后回填再返回。每个 any 请求都记审计。</desc>
 <defs><marker id="A-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-ink"/></marker><marker id="A-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-red"/></marker><marker id="A-out" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-out"/></marker></defs>
 <rect x="10" y="34" width="930" height="286" class="zone"/>
-<rect x="10" y="336" width="930" height="1592" class="zone"/>
-<path d="M960 34V1928" class="ln bound"/>
+<rect x="10" y="336" width="930" height="1620" class="zone"/>
+<path d="M960 34V1956" class="ln bound"/>
 <text x="944" y="22" class="t b" text-anchor="end">内网／本机</text>
 <text x="972" y="22" class="t b">外部</text>
 <text x="28" y="62" class="t H">Agent24（客户端）</text>
@@ -156,13 +168,13 @@
 <path d="M557 304V372" class="ln ink" marker-end="url(#A-ink)"/>
 <path d="M755 304V372" class="ln out" marker-end="url(#A-out)"/>
 <text x="28" y="358" class="t H">iDoris（模型网关）</text>
-<rect x="20" y="368" width="166" height="1036" class="local"/>
+<rect x="20" y="368" width="166" height="1064" class="local"/>
 <rect x="28" y="376" width="150" height="222" class="box b-on"/>
 <text x="103" y="436" class="t H" text-anchor="middle">本机模型做完</text>
 <text x="103" y="466" class="t m" text-anchor="middle">正常的第一选择</text>
 <text x="103" y="506" class="t m" text-anchor="middle">正常完成（200）</text>
 <text x="103" y="530" class="t m" text-anchor="middle">没有原因码</text>
-<rect x="28" y="614" width="150" height="782" class="box b-red"/>
+<rect x="28" y="614" width="150" height="810" class="box b-red"/>
 <text x="103" y="900" class="t H red" text-anchor="middle">改为本机处理</text>
 <text x="103" y="930" class="t m" text-anchor="middle">数据不出内网</text>
 <text x="103" y="972" class="t m" text-anchor="middle">正常完成（200）</text>
@@ -190,7 +202,7 @@
 <rect x="794" y="639" width="53" height="22" class="pill p-todo"/><text x="820.5" y="655" class="t s pt-todo" text-anchor="middle">待开发</text>
 <text x="484" y="684" class="t m">allowed_destinations</text>
 <text x="484" y="708" class="t m">与 X-iDoris-Destinations 取交集</text>
-<text x="484" y="732" class="t m">为空就不扫描，也不跑模型</text>
+<text x="484" y="732" class="t m">没带头或为空，就改本机，不再扫描</text>
 <path d="M470 660H180" class="ln red" marker-end="url(#A-red)"/>
 <text x="464" y="651" class="t m red" text-anchor="end">没有允许的目的地</text>
 <text x="464" y="680" class="t C red" text-anchor="end">no_allowed_destination</text>
@@ -202,10 +214,9 @@
 <rect x="794" y="791" width="53" height="22" class="pill p-on"/><text x="820.5" y="807" class="t s pt-on" text-anchor="middle">已上线</text>
 <text x="484" y="836" class="t m">扫整个请求体，含工具定义、参数和结果</text>
 <text x="484" y="860" class="t m">超过 256K 个 UTF-16 单元的整段不扫</text>
-<text x="484" y="884" class="t m">永远只拦：API key、私钥、凭证路径、</text>
-<text x="484" y="908" class="t m">高熵串。命中就改本机，不再跑 L1</text>
-<text x="484" y="932" class="t m">证件和卡号待定：</text>
-<text x="484" y="956" class="t m">设计文档推荐首版只拦</text>
+<text x="484" y="884" class="t m">永远只拦：密钥类、证件号和卡号、</text>
+<text x="484" y="908" class="t m">没列出的类别</text>
+<text x="484" y="932" class="t m">命中就改本机，不再跑 L1</text>
 <path d="M470 812H180" class="ln red" marker-end="url(#A-red)"/>
 <text x="464" y="803" class="t m red" text-anchor="end">扫描没有完成</text>
 <text x="464" y="832" class="t C red" text-anchor="end">inspect_failed</text>
@@ -225,35 +236,27 @@
 <path d="M470 1074H180" class="ln red" marker-end="url(#A-red)"/>
 <text x="464" y="1065" class="t m red" text-anchor="end">不可用、超时、出错</text>
 <text x="464" y="1094" class="t C red" text-anchor="end">semantic_check_unavailable</text>
-<rect x="470" y="1144" width="385" height="92" class="box b-todo"/>
-<text x="484" y="1172" class="t H">[7] 判定</text>
-<rect x="794" y="1153" width="53" height="22" class="pill p-todo"/><text x="820.5" y="1169" class="t s pt-todo" text-anchor="middle">待开发</text>
-<text x="484" y="1198" class="t m">没有命中：原文外发</text>
-<text x="484" y="1222" class="t m">有命中：看 egress_mode</text>
-<path d="M470 1190H180" class="ln red" marker-end="url(#A-red)"/>
-<text x="464" y="1181" class="t m red" text-anchor="end">有命中，策略是 block</text>
-<text x="464" y="1210" class="t C red" text-anchor="end">egress_blocked_by_policy</text>
-<rect x="470" y="1272" width="385" height="116" class="box b-code"/>
-<text x="484" y="1300" class="t H">[8] 脱敏并复查</text>
-<rect x="729" y="1281" width="118" height="22" class="pill p-code"/><text x="788.0" y="1297" class="t s pt-code" text-anchor="middle">代码已有，未接入</text>
-<text x="484" y="1326" class="t m">L0 全量重扫，再逐个查找对照表里的</text>
-<text x="484" y="1350" class="t m">原值；L1 不跑第二遍</text>
-<text x="484" y="1374" class="t m">整个请求共用一张对照表</text>
-<path d="M470 1306H180" class="ln red" marker-end="url(#A-red)"/>
-<text x="464" y="1297" class="t m red" text-anchor="end">仍有残留</text>
-<text x="464" y="1326" class="t C red" text-anchor="end">redaction_residual</text>
-<text x="464" y="1356" class="t m red" text-anchor="end">JSON 数字里的命中换不了，也算残留</text>
-<rect x="470" y="1424" width="385" height="92" class="box b-on"/>
-<text x="484" y="1452" class="t H">[9] 外发</text>
-<rect x="794" y="1433" width="53" height="22" class="pill p-on"/><text x="820.5" y="1449" class="t s pt-on" text-anchor="middle">已上线</text>
-<text x="484" y="1478" class="t m">只能发往交集里的目的地</text>
-<text x="484" y="1502" class="t m">原文外发已上线；占位符外发未接入</text>
-<rect x="470" y="1556" width="385" height="116" class="box b-code"/>
-<text x="484" y="1584" class="t H">[10] 回填</text>
-<rect x="729" y="1565" width="118" height="22" class="pill p-code"/><text x="788.0" y="1581" class="t s pt-code" text-anchor="middle">代码已有，未接入</text>
-<text x="484" y="1610" class="t m">正文和工具调用参数都先回填再返回</text>
-<text x="484" y="1634" class="t m">Agent24 拿不到占位符</text>
-<text x="484" y="1658" class="t m">没用到的占位符不算错误（待开发）</text>
+<rect x="470" y="1300" width="385" height="116" class="box b-code"/>
+<text x="484" y="1328" class="t H">[8] 脱敏并复查</text>
+<rect x="729" y="1309" width="118" height="22" class="pill p-code"/><text x="788.0" y="1325" class="t s pt-code" text-anchor="middle">代码已有，未接入</text>
+<text x="484" y="1354" class="t m">L0 全量重扫，再逐个查找对照表里的</text>
+<text x="484" y="1378" class="t m">原值；L1 不跑第二遍</text>
+<text x="484" y="1402" class="t m">整个请求共用一张对照表</text>
+<path d="M470 1334H180" class="ln red" marker-end="url(#A-red)"/>
+<text x="464" y="1325" class="t m red" text-anchor="end">仍有残留</text>
+<text x="464" y="1354" class="t C red" text-anchor="end">redaction_residual</text>
+<text x="464" y="1384" class="t m red" text-anchor="end">JSON 数字里的命中换不了，也算残留</text>
+<rect x="470" y="1452" width="385" height="92" class="box b-on"/>
+<text x="484" y="1480" class="t H">[9] 外发</text>
+<rect x="794" y="1461" width="53" height="22" class="pill p-on"/><text x="820.5" y="1477" class="t s pt-on" text-anchor="middle">已上线</text>
+<text x="484" y="1506" class="t m">只能发往交集里的目的地</text>
+<text x="484" y="1530" class="t m">原文外发已上线；占位符外发未接入</text>
+<rect x="470" y="1584" width="385" height="116" class="box b-code"/>
+<text x="484" y="1612" class="t H">[10] 回填</text>
+<rect x="729" y="1593" width="118" height="22" class="pill p-code"/><text x="788.0" y="1609" class="t s pt-code" text-anchor="middle">代码已有，未接入</text>
+<text x="484" y="1638" class="t m">正文和工具调用参数都先回填再返回</text>
+<text x="484" y="1662" class="t m">Agent24 拿不到占位符</text>
+<text x="484" y="1686" class="t m">没用到的占位符不算错误（待开发）</text>
 <path d="M662 442V476" class="ln out" marker-end="url(#A-out)"/>
 <text x="674" y="464" class="t m">any</text>
 <path d="M662 594V628" class="ln out" marker-end="url(#A-out)"/>
@@ -262,54 +265,66 @@
 <text x="674" y="768" class="t m">有允许的目的地</text>
 <path d="M662 1004V1038" class="ln out" marker-end="url(#A-out)"/>
 <path d="M662 1108V1142" class="ln out" marker-end="url(#A-out)"/>
-<path d="M662 1236V1270" class="ln out" marker-end="url(#A-out)"/>
-<text x="674" y="1258" class="t m">有命中，策略是 redact</text>
-<path d="M662 1388V1422" class="ln out" marker-end="url(#A-out)"/>
-<text x="674" y="1410" class="t m">没有残留</text>
-<path d="M662 1672V1732" class="ln ink" marker-end="url(#A-ink)"/>
-<text x="674" y="1707" class="t m">回填成功</text>
-<path d="M855 1192H922V1448H857" class="ln out" marker-end="url(#A-out)"/>
-<text x="860" y="1182" class="t m">没有命中</text>
-<rect x="980" y="1420" width="140" height="262" class="box b-ext"/>
-<text x="1050" y="1456" class="t H out" text-anchor="middle">外部模型</text>
-<text x="1050" y="1500" class="t m" text-anchor="middle">脱敏过的：</text>
-<text x="1050" y="1524" class="t m" text-anchor="middle">只看到占位符</text>
-<text x="1050" y="1568" class="t m" text-anchor="middle">没有命中的：</text>
-<text x="1050" y="1592" class="t m" text-anchor="middle">收到原文</text>
-<path d="M855 1488H978" class="ln out thick" marker-end="url(#A-out)"/>
-<path d="M980 1618H857" class="ln ink" marker-end="url(#A-ink)"/>
-<text x="866" y="1608" class="t m">占位符</text>
-<text x="1050" y="1378" class="t m out" text-anchor="middle">向外的箭头</text>
-<text x="1050" y="1402" class="t m out" text-anchor="middle">只有 [9]</text>
-<path d="M1050 1682V1784H857" class="ln ink" marker-end="url(#A-ink)"/>
-<text x="1042" y="1734" class="t m" text-anchor="end">没脱敏的</text>
-<text x="1042" y="1758" class="t m" text-anchor="end">直接返回</text>
-<rect x="76" y="1502" width="254" height="174" class="box b-err"/>
-<rect x="81" y="1507" width="244" height="164" class="errin"/>
-<text x="94" y="1534" class="t H">报错，不改本机</text>
-<text x="94" y="1559" class="t C">restore_failed</text>
-<text x="94" y="1584" class="t m">非流式 502；流式发错误</text>
-<text x="94" y="1607" class="t m">事件后结束。不自动重试</text>
-<text x="94" y="1630" class="t m">工具参数失败也整体报错，</text>
-<text x="94" y="1653" class="t m">Agent24 不执行任何工具</text>
-<path d="M470 1618H332" class="ln ink dash2" marker-end="url(#A-ink)"/>
-<text x="401" y="1584" class="t m" text-anchor="middle">占位符被改写，</text>
-<text x="401" y="1607" class="t m" text-anchor="middle">或凭空出现</text>
-<rect x="76" y="1734" width="308" height="142" class="box b-todo"/>
-<text x="90" y="1762" class="t H">[11] 审计</text>
-<rect x="323" y="1743" width="53" height="22" class="pill p-todo"/><text x="349.5" y="1759" class="t s pt-todo" text-anchor="middle">待开发</text>
-<text x="90" y="1788" class="t m">每个 any 请求都记一条，本机</text>
-<text x="90" y="1812" class="t m">处理的、回填失败的也记</text>
-<text x="90" y="1836" class="t m">local_only 请求不记</text>
-<text x="90" y="1860" class="t m">类型 × 个数 × 目的地，不记原值</text>
-<rect x="470" y="1734" width="385" height="110" class="box b-end"/>
-<text x="662.5" y="1782" class="t o0" text-anchor="middle">[11] 用户拿到结果</text>
-<text x="662.5" y="1816" class="t m" text-anchor="middle">本机处理的和外发的，都到这里</text>
-<path d="M470 1784H386" class="ln ink dash2" marker-end="url(#A-ink)"/>
-<path d="M203 1676V1732" class="ln ink dash2" marker-end="url(#A-ink)"/>
-<path d="M60 1404V1804H74" class="ln ink dash2" marker-end="url(#A-ink)"/>
-<path d="M42 1404V1908H662V1846" class="ln ink bold" marker-end="url(#A-ink)"/>
-<text x="650" y="1900" class="t m" text-anchor="end">本机处理的结果</text>
+<path d="M662 1264V1298" class="ln out" marker-end="url(#A-out)"/>
+<text x="674" y="1286" class="t m">可脱敏，策略是 redact</text>
+<path d="M662 1416V1450" class="ln out" marker-end="url(#A-out)"/>
+<text x="674" y="1438" class="t m">没有残留</text>
+<path d="M662 1700V1760" class="ln ink" marker-end="url(#A-ink)"/>
+<text x="674" y="1735" class="t m">回填成功</text>
+<path d="M855 1200H922V1476H857" class="ln out" marker-end="url(#A-out)"/>
+<text x="860" y="1190" class="t m">没有命中</text>
+<rect x="980" y="1448" width="140" height="262" class="box b-ext"/>
+<text x="1050" y="1484" class="t H out" text-anchor="middle">外部模型</text>
+<text x="1050" y="1528" class="t m" text-anchor="middle">脱敏过的：</text>
+<text x="1050" y="1552" class="t m" text-anchor="middle">只看到占位符</text>
+<text x="1050" y="1596" class="t m" text-anchor="middle">没有命中的：</text>
+<text x="1050" y="1620" class="t m" text-anchor="middle">收到原文</text>
+<path d="M855 1516H978" class="ln out thick" marker-end="url(#A-out)"/>
+<path d="M980 1646H857" class="ln ink" marker-end="url(#A-ink)"/>
+<text x="866" y="1636" class="t m">占位符</text>
+<text x="1050" y="1406" class="t m out" text-anchor="middle">向外的箭头</text>
+<text x="1050" y="1430" class="t m out" text-anchor="middle">只有 [9]</text>
+<path d="M1050 1710V1812H857" class="ln ink" marker-end="url(#A-ink)"/>
+<text x="1042" y="1762" class="t m" text-anchor="end">没脱敏的</text>
+<text x="1042" y="1786" class="t m" text-anchor="end">直接返回</text>
+<rect x="76" y="1530" width="254" height="174" class="box b-err"/>
+<rect x="81" y="1535" width="244" height="164" class="errin"/>
+<text x="94" y="1562" class="t H">报错，不改本机</text>
+<text x="94" y="1587" class="t C">restore_failed</text>
+<text x="94" y="1612" class="t m">非流式 502；流式发错误</text>
+<text x="94" y="1635" class="t m">事件后结束。不自动重试</text>
+<text x="94" y="1658" class="t m">工具参数失败也整体报错，</text>
+<text x="94" y="1681" class="t m">Agent24 不执行任何工具</text>
+<path d="M470 1646H332" class="ln ink dash2" marker-end="url(#A-ink)"/>
+<text x="401" y="1612" class="t m" text-anchor="middle">占位符被改写，</text>
+<text x="401" y="1635" class="t m" text-anchor="middle">或凭空出现</text>
+<rect x="76" y="1762" width="308" height="142" class="box b-todo"/>
+<text x="90" y="1790" class="t H">[11] 审计</text>
+<rect x="323" y="1771" width="53" height="22" class="pill p-todo"/><text x="349.5" y="1787" class="t s pt-todo" text-anchor="middle">待开发</text>
+<text x="90" y="1816" class="t m">每个 any 请求都记一条，本机</text>
+<text x="90" y="1840" class="t m">处理的、回填失败的也记</text>
+<text x="90" y="1864" class="t m">local_only 请求不记</text>
+<text x="90" y="1888" class="t m">类型 × 个数 × 目的地，不记原值</text>
+<rect x="470" y="1762" width="385" height="110" class="box b-end"/>
+<text x="662.5" y="1810" class="t o0" text-anchor="middle">[11] 用户拿到结果</text>
+<text x="662.5" y="1844" class="t m" text-anchor="middle">本机处理的和外发的，都到这里</text>
+<path d="M470 1812H386" class="ln ink dash2" marker-end="url(#A-ink)"/>
+<path d="M203 1704V1760" class="ln ink dash2" marker-end="url(#A-ink)"/>
+<path d="M60 1432V1832H74" class="ln ink dash2" marker-end="url(#A-ink)"/>
+<path d="M42 1432V1936H662V1874" class="ln ink bold" marker-end="url(#A-ink)"/>
+<text x="650" y="1928" class="t m" text-anchor="end">本机处理的结果</text>
+<rect x="470" y="1144" width="385" height="120" class="box b-todo"/>
+<text x="484" y="1172" class="t H">[7] 判定</text>
+<rect x="794" y="1153" width="53" height="22" class="pill p-todo"/><text x="820.5" y="1169" class="t s pt-todo" text-anchor="middle">待开发</text>
+<text x="484" y="1198" class="t m">没有命中：原文外发</text>
+<text x="484" y="1222" class="t m">薪酬、人事处分、病历：改本机</text>
+<text x="484" y="1246" class="t m">其他命中：看 egress_mode</text>
+<path d="M470 1176H180" class="ln red" marker-end="url(#A-red)"/>
+<text x="464" y="1167" class="t m red" text-anchor="end">模型找出薪酬、人事处分、病历</text>
+<text x="464" y="1196" class="t C red" text-anchor="end">privacy_tightened_by_content</text>
+<path d="M470 1232H180" class="ln red" marker-end="url(#A-red)"/>
+<text x="464" y="1223" class="t m red" text-anchor="end">可脱敏，但策略是 block</text>
+<text x="464" y="1252" class="t C red" text-anchor="end">egress_blocked_by_policy</text>
 </svg>
 </div>
 <figcaption>粗黑线是主路径：标了 <code>local_only</code> 的、不需要外部模型的，都由本机做完。红线是需要外发、但被改为本机处理的，结果照样交给用户。蓝线是外发路径。虚线框还没有做，带箭头的细虚线通向报错或审计。所有出口（普通上游、订阅中转、云端回落、重试）都用同一份允许的目的地和同一份脱敏后的正文；接不上的出口，在这类请求里禁用。回填后的工具参数经其他出口出去时，由 Agent24 逐个出口重新判定。</figcaption>
@@ -349,18 +364,18 @@
 <figure>
 <p class="hint">左右滑动看全图</p>
 <div class="figscroll" tabindex="0" role="group" aria-label="机制怎么组合">
-<svg viewBox="0 0 1130 1122" role="img" aria-labelledby="B-t B-d">
+<svg viewBox="0 0 1130 1142" role="img" aria-labelledby="B-t B-d">
 <title id="B-t">机制怎么组合</title>
 <desc id="B-d">八层机制从上到下排列，每层标明是规则代码还是模型。前三层决定要不要外发，不需要外发的由本机正常做完。目的地检查排在规则扫描之前。any 沿竖线向下走，任何一层都可以把它改为 local_only，没有任何一层能把 local_only 改回 any。L1 模型不可用时改本机。</desc>
 <defs><marker id="B-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-ink"/></marker><marker id="B-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-red"/></marker><marker id="B-out" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-out"/></marker></defs>
 <rect x="960" y="50" width="150" height="244" class="box b-on"/>
 <text x="1035" y="160" class="t h" text-anchor="middle">本机做完</text>
 <text x="1035" y="186" class="t" text-anchor="middle">正常的第一选择</text>
-<rect x="960" y="308" width="150" height="730" class="box b-red"/>
+<rect x="960" y="308" width="150" height="750" class="box b-red"/>
 <text x="1035" y="600" class="t ch red" text-anchor="middle">local_only</text>
 <text x="1035" y="626" class="t h red" text-anchor="middle">改为本机处理</text>
 <text x="1035" y="654" class="t" text-anchor="middle">进来就不再出去</text>
-<path d="M700 50V1082" class="ln out thick" marker-end="url(#B-out)"/>
+<path d="M700 50V1102" class="ln out thick" marker-end="url(#B-out)"/>
 <text x="700" y="36" class="t ch out" text-anchor="middle">any</text>
 <text x="1035" y="36" class="t b" text-anchor="middle">只进不出</text>
 <rect x="10" y="50" width="620" height="72" class="box b-pol"/>
@@ -398,7 +413,7 @@
 <text x="26" y="337" class="t h">查目的地</text>
 <rect x="567" y="318" width="53" height="22" class="pill p-todo"/><text x="593.5" y="334" class="t s pt-todo" text-anchor="middle">待开发</text>
 <text x="26" y="363" class="t">对所有需要外发的请求都生效，不只是脱敏外发</text>
-<text x="26" y="387" class="t">没有允许的目的地，就不扫描，也不跑模型</text>
+<text x="26" y="387" class="t">没带目的地或没有允许的，就不扫描，也不跑模型</text>
 <rect x="528" y="348" width="92" height="22" class="pill k-rule"/>
 <text x="574.0" y="364" class="t s" text-anchor="middle">规则（代码）</text>
 <path d="M630 342H694" class="ln link"/>
@@ -416,9 +431,8 @@
 <rect x="567" y="448" width="53" height="22" class="pill p-on"/><text x="593.5" y="464" class="t s pt-on" text-anchor="middle">已上线</text>
 <text x="26" y="493" class="t">证件号、手机号、卡号、密钥</text>
 <text x="26" y="517" class="t">读不了的、太长的内容，不外发</text>
-<text x="26" y="541" class="t">永远只拦：API key、私钥、凭证路径、高熵串</text>
+<text x="26" y="541" class="t">永远只拦：密钥类、证件号和卡号、没列出的类别</text>
 <text x="26" y="565" class="t">命中永远只拦的，立即改本机，不再跑 L1</text>
-<text x="26" y="589" class="t">证件和卡号待定：设计文档推荐首版只拦</text>
 <rect x="528" y="478" width="92" height="22" class="pill k-rule"/>
 <text x="574.0" y="494" class="t s" text-anchor="middle">规则（代码）</text>
 <path d="M630 472H694" class="ln link"/>
@@ -444,7 +458,7 @@
 <rect x="10" y="668" width="620" height="150" class="box b-todo"/>
 <text x="26" y="697" class="t h">L1 模型识别</text>
 <rect x="567" y="678" width="53" height="22" class="pill p-todo"/><text x="593.5" y="694" class="t s pt-todo" text-anchor="middle">待开发</text>
-<text x="26" y="723" class="t">人名、地址、机构名、病情、合同要素</text>
+<text x="26" y="723" class="t">人名、地址、机构名，以及薪酬、人事处分、病历</text>
 <text x="26" y="747" class="t">L1 说「没问题」，不构成放行理由。</text>
 <text x="26" y="771" class="t">L1 只能增加命中，不能取消 L0 的命中。</text>
 <text x="26" y="795" class="t">L1 不可用、超时、出错，都改本机。</text>
@@ -459,31 +473,37 @@
 <path d="M818 762L842 786M842 762L818 786" class="ln cross"/>
 <text x="830" y="754" class="t b" text-anchor="middle">单向阀</text>
 <text x="830" y="808" class="t" text-anchor="middle">不能从 local_only 放宽到 any</text>
-<rect x="10" y="832" width="620" height="96" class="box b-todo"/>
+<rect x="10" y="832" width="620" height="116" class="box b-todo"/>
 <text x="26" y="861" class="t h">判定</text>
 <rect x="567" y="842" width="53" height="22" class="pill p-todo"/><text x="593.5" y="858" class="t s pt-todo" text-anchor="middle">待开发</text>
 <text x="26" y="887" class="t">没有命中，原文外发</text>
-<text x="26" y="911" class="t">有命中看 egress_mode：block 改本机，redact 去脱敏</text>
+<text x="26" y="911" class="t">薪酬、人事处分、病历：两种模式都改本机</text>
+<text x="26" y="935" class="t">其他命中看 egress_mode：block 改本机，redact 去脱敏</text>
 <rect x="528" y="872" width="92" height="22" class="pill k-rule"/>
 <text x="574.0" y="888" class="t s" text-anchor="middle">规则（代码）</text>
-<path d="M630 872H694" class="ln link"/>
-<circle cx="700" cy="872" r="6" class="dot"/>
-<path d="M706 872H958" class="ln red" marker-end="url(#B-red)"/>
-<text x="718" y="863" class="t red">有命中，策略是 block</text>
-<text x="718" y="891" class="t c red">egress_blocked_by_policy</text>
-<rect x="10" y="942" width="620" height="96" class="box b-code"/>
-<text x="26" y="971" class="t h">脱敏并复查</text>
-<rect x="502" y="952" width="118" height="22" class="pill p-code"/><text x="561.0" y="968" class="t s pt-code" text-anchor="middle">代码已有，未接入</text>
-<text x="26" y="997" class="t">L0 全量重扫，再逐个查找对照表里的原值</text>
-<text x="26" y="1021" class="t">对照表整个请求共用，只在内存里</text>
-<rect x="528" y="982" width="92" height="22" class="pill k-rule"/>
-<text x="574.0" y="998" class="t s" text-anchor="middle">规则（代码）</text>
-<path d="M630 982H694" class="ln link"/>
-<circle cx="700" cy="982" r="6" class="dot"/>
-<path d="M706 982H958" class="ln red" marker-end="url(#B-red)"/>
-<text x="718" y="973" class="t red">仍有残留</text>
-<text x="718" y="1001" class="t c red">redaction_residual</text>
-<text x="700" y="1106" class="t h out" text-anchor="middle">全部通过，才发往外部模型</text>
+<path d="M630 866H694" class="ln link"/>
+<circle cx="700" cy="866" r="6" class="dot"/>
+<path d="M706 866H958" class="ln red" marker-end="url(#B-red)"/>
+<text x="718" y="857" class="t red">薪酬、人事处分、病历</text>
+<text x="718" y="885" class="t c red">privacy_tightened_by_content</text>
+<path d="M630 916H694" class="ln link"/>
+<circle cx="700" cy="916" r="6" class="dot"/>
+<path d="M706 916H958" class="ln red" marker-end="url(#B-red)"/>
+<text x="718" y="907" class="t red">可脱敏，但为 block</text>
+<text x="718" y="935" class="t c red">egress_blocked_by_policy</text>
+<rect x="10" y="962" width="620" height="96" class="box b-code"/>
+<text x="26" y="991" class="t h">脱敏并复查</text>
+<rect x="502" y="972" width="118" height="22" class="pill p-code"/><text x="561.0" y="988" class="t s pt-code" text-anchor="middle">代码已有，未接入</text>
+<text x="26" y="1017" class="t">L0 全量重扫，再逐个查找对照表里的原值</text>
+<text x="26" y="1041" class="t">对照表整个请求共用，只在内存里</text>
+<rect x="528" y="1002" width="92" height="22" class="pill k-rule"/>
+<text x="574.0" y="1018" class="t s" text-anchor="middle">规则（代码）</text>
+<path d="M630 1002H694" class="ln link"/>
+<circle cx="700" cy="1002" r="6" class="dot"/>
+<path d="M706 1002H958" class="ln red" marker-end="url(#B-red)"/>
+<text x="718" y="993" class="t red">仍有残留</text>
+<text x="718" y="1021" class="t c red">redaction_residual</text>
+<text x="700" y="1126" class="t h out" text-anchor="middle">全部通过，才发往外部模型</text>
 </svg>
 </div>
 <figcaption>每一层都只能把 <code>any</code> 收紧成 <code>local_only</code>，没有一层能放宽。前三层是正常分流，不是拦下。只有 L1 用模型，其余都是代码规则。L1 不可用时改本机，不会跳过它继续外发。</figcaption>
@@ -606,7 +626,7 @@
 <rect x="944" y="428" width="176" height="22" class="pill p-todo"/><text x="1032.0" y="444" class="t s pt-todo" text-anchor="middle">restore_failed：待开发</text>
 </svg>
 </div>
-<figcaption>例子里的人、号码和公司都是编的。前提是这个请求标了 <code>any</code>、目的地在允许范围内，并且管理员开启了 <code>redact</code>。实线框的值由规则找到，虚线框的值由模型找到。身份证号、银行卡号不在例子里：设计文档推荐首版只拦，待创始人定。</figcaption>
+<figcaption>例子里的人、号码和公司都是编的。前提是这个请求标了 <code>any</code>、目的地在允许范围内，并且管理员开启了 <code>redact</code>。实线框的值由规则找到，虚线框的值由模型找到。身份证号、银行卡号首版永远只拦。</figcaption>
 </figure>
 </section>
 
@@ -615,15 +635,15 @@
 <figure>
 <p class="hint">左右滑动看全图</p>
 <div class="figscroll" tabindex="0" role="group" aria-label="谁守哪个出口">
-<svg viewBox="0 0 1130 782" role="img" aria-labelledby="D-t D-d">
+<svg viewBox="0 0 1130 854" role="img" aria-labelledby="D-t D-d">
 <title id="D-t">谁守哪个出口</title>
 <desc id="D-d">iDoris 守住模型调用这一个出口，负责路由、检测、脱敏、发出、回填和审计。Agent24 是授权方，守住网络与连接器、Exec 子进程、存储与记忆同步、后台与恢复四类出口。工具调用的参数由 iDoris 先回填再交给 Agent24。Agent24 不绕过 iDoris 直连外部模型，也不在提示词上自己再脱敏一遍。</desc>
 <defs><marker id="D-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-ink"/></marker><marker id="D-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-red"/></marker><marker id="D-out" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-out"/></marker></defs>
-<rect x="10" y="34" width="830" height="734" class="zone"/>
-<path d="M865 34V768" class="ln bound"/>
+<rect x="10" y="34" width="830" height="806" class="zone"/>
+<path d="M865 34V840" class="ln bound"/>
 <text x="850" y="22" class="t b" text-anchor="end">内网／本机</text>
 <text x="882" y="22" class="t b">外部</text>
-<rect x="28" y="110" width="350" height="642" class="box b-pol"/>
+<rect x="28" y="110" width="350" height="714" class="box b-pol"/>
 <text x="44" y="140" class="t h">Agent24：授权方</text>
 <text x="44" y="164" class="t">守住模型调用以外的所有出口</text>
 <path d="M44 182H362" class="ln hair"/>
@@ -657,8 +677,12 @@
 <text x="44" y="644" class="t">Agent24 不执行任何工具。</text>
 <text x="44" y="666" class="t">回填后的参数从右边的出口出去时，</text>
 <text x="44" y="688" class="t">由 Agent24 逐个出口重新判定。</text>
-<path d="M44 704H362" class="ln hair"/>
-<text x="44" y="730" class="t">哪些出口已经接线，没有逐项核实。</text>
+<text x="44" y="712" class="t">X-iDoris-Redacted 大于 0 时，对外的</text>
+<text x="44" y="734" class="t">工具调用要用户确认。没有用户在场的</text>
+<text x="44" y="756" class="t">运行（定时、自唤醒、后台重试、委派），</text>
+<text x="44" y="778" class="t">直接拒绝对外的工具调用。</text>
+<path d="M44 790H362" class="ln hair"/>
+<text x="44" y="813" class="t">哪些出口已经接线，没有逐项核实。</text>
 <rect x="520" y="110" width="300" height="270" class="box b-on"/>
 <text x="536" y="140" class="t h">iDoris：模型调用的唯一出口</text>
 <path d="M536 158H804" class="ln hair"/>
@@ -696,32 +720,32 @@
 <text x="576" y="64" class="t h red" text-anchor="end">硬约束一：不绕过 iDoris 直连外部模型</text>
 <text x="520" y="424" class="t h">其他四类出口</text>
 <rect x="658" y="408" width="162" height="22" class="pill p-pol"/><text x="739.0" y="424" class="t s pt-pol" text-anchor="middle">政策已定（ADR-K1-02）</text>
-<rect x="900" y="440" width="214" height="312" class="box b-loc"/>
-<text x="1007" y="590" class="t h" text-anchor="middle">其他目的地</text>
-<text x="1007" y="616" class="t" text-anchor="middle">iDoris 管不到这些出口</text>
+<rect x="900" y="440" width="214" height="384" class="box b-loc"/>
+<text x="1007" y="626" class="t h" text-anchor="middle">其他目的地</text>
+<text x="1007" y="652" class="t" text-anchor="middle">iDoris 管不到这些出口</text>
 <path d="M378 484H518" class="ln ink" marker-end="url(#D-ink)"/>
 <rect x="520" y="440" width="300" height="88" class="box b-pol"/>
 <text x="536" y="467" class="t h">① 网络与连接器</text>
 <path d="M820 484H898" class="ln ink" marker-end="url(#D-ink)"/>
 <text x="536" y="490" class="t">HTTP 抓取与代理、MCP、</text>
 <text x="536" y="512" class="t">消息与邮件等外部接口、模块自己出网</text>
-<path d="M378 566H518" class="ln ink" marker-end="url(#D-ink)"/>
-<rect x="520" y="544" width="300" height="44" class="box b-pol"/>
-<text x="536" y="571" class="t h">② Exec 子进程</text>
-<path d="M820 566H898" class="ln ink" marker-end="url(#D-ink)"/>
-<path d="M378 626H518" class="ln ink" marker-end="url(#D-ink)"/>
-<rect x="520" y="604" width="300" height="44" class="box b-pol"/>
-<text x="536" y="631" class="t h">③ 存储与记忆同步</text>
-<path d="M820 626H898" class="ln ink" marker-end="url(#D-ink)"/>
-<path d="M378 708H518" class="ln ink" marker-end="url(#D-ink)"/>
-<rect x="520" y="664" width="300" height="88" class="box b-pol"/>
-<text x="536" y="691" class="t h">④ 后台与恢复</text>
-<path d="M820 708H898" class="ln ink" marker-end="url(#D-ink)"/>
-<text x="536" y="714" class="t">定时、自唤醒、重试、委派</text>
-<text x="536" y="736" class="t">每次真正执行时重新校验</text>
+<path d="M378 590H518" class="ln ink" marker-end="url(#D-ink)"/>
+<rect x="520" y="568" width="300" height="44" class="box b-pol"/>
+<text x="536" y="595" class="t h">② Exec 子进程</text>
+<path d="M820 590H898" class="ln ink" marker-end="url(#D-ink)"/>
+<path d="M378 674H518" class="ln ink" marker-end="url(#D-ink)"/>
+<rect x="520" y="652" width="300" height="44" class="box b-pol"/>
+<text x="536" y="679" class="t h">③ 存储与记忆同步</text>
+<path d="M820 674H898" class="ln ink" marker-end="url(#D-ink)"/>
+<path d="M378 780H518" class="ln ink" marker-end="url(#D-ink)"/>
+<rect x="520" y="736" width="300" height="88" class="box b-pol"/>
+<text x="536" y="763" class="t h">④ 后台与恢复</text>
+<path d="M820 780H898" class="ln ink" marker-end="url(#D-ink)"/>
+<text x="536" y="786" class="t">定时、自唤醒、重试、委派</text>
+<text x="536" y="808" class="t">每次真正执行时重新校验</text>
 </svg>
 </div>
-<figcaption>模型调用只有 iDoris 一个出口。其他四类出口由 Agent24 按 ADR-K1-02 把关：政策已定，哪些出口已经接线没有逐项核实。红叉是两条硬约束，双方已接受。响应头 <code>X-iDoris-Redacted</code> 大于 0 时，发往外部的工具调用不自动执行，要用户确认；纯本机工具照常。这一条是 v0.5 新增的，待 Agent24 确认。</figcaption>
+<figcaption>模型调用只有 iDoris 一个出口。其他四类出口由 Agent24 按 ADR-K1-02 把关：政策已定，哪些出口已经接线没有逐项核实。红叉是两条硬约束，双方已接受。用户确认是多加的一道门，原有的出口判定照做，两道都过才执行；纯本机工具不受影响。用户或管理员可以把某个目录、知识库、记忆标成 Restricted，整份只在本机。</figcaption>
 </figure>
 </section>
 
@@ -732,7 +756,7 @@
 <div class="figscroll" tabindex="0" role="group" aria-label="谁能决定什么可以外发">
 <svg viewBox="0 0 1130 356" role="img" aria-labelledby="P-t P-d">
 <title id="P-t">谁能决定什么可以外发</title>
-<desc id="P-d">管理员在 Agent24 界面本人在场确认，三选一：只用本机，允许指定服务处理没有发现敏感内容的请求，允许指定服务处理脱敏后的请求。设置存在 iDoris，它是唯一事实来源。租户之下，密钥只能更严，单次请求只能收窄，Agent24 标 any 时必须带上目的地。第一次保存之后不能回到未设置；保存之前行为和今天相同。</desc>
+<desc id="P-d">管理员在 Agent24 界面本人在场确认，三选一：只用本机，允许指定服务处理没有发现敏感内容的请求，允许指定服务处理脱敏后的请求。设置存在 iDoris，它是唯一事实来源。租户之下，密钥只能更严，单次请求只能收窄，any 请求必须带上目的地，缺了就改本机。第一次保存之后不能回到未设置；保存之前行为和今天相同。</desc>
 <defs><marker id="P-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-ink"/></marker><marker id="P-red" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-red"/></marker><marker id="P-out" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-out"/></marker></defs>
 <rect x="10" y="40" width="164" height="188" class="box b-on"/>
 <text x="92" y="100" class="t h" text-anchor="middle">组织管理员</text>
@@ -773,7 +797,7 @@
 <rect x="820" y="196" width="260" height="100" class="box b-todo"/>
 <text x="834" y="225" class="t h">单次请求</text>
 <text x="1066" y="225" class="t" text-anchor="end">只能收窄</text>
-<text x="834" y="253" class="t">Agent24 标 any 时必须带上</text>
+<text x="834" y="253" class="t">any 请求必须带上，缺了就改本机</text>
 <text x="834" y="277" class="t">X-iDoris-Destinations</text>
 <rect x="10" y="244" width="730" height="98" class="zone"/>
 <text x="26" y="272" class="t b">第一次保存之前：行为和今天完全相同。</text>
@@ -782,7 +806,7 @@
 <text x="950" y="324" class="t" text-anchor="middle">越往下，范围只会越小</text>
 </svg>
 </div>
-<figcaption>管理员定范围，密钥和请求只能在范围里再收紧。其他客户端不带 <code>X-iDoris-Destinations</code> 时，按策略里的全部目的地。</figcaption>
+<figcaption>管理员定范围，密钥和请求只能在范围里再收紧。写过策略后，<code>any</code> 请求不带 <code>X-iDoris-Destinations</code>，一律由本机处理，所有客户端都一样。</figcaption>
 </figure>
 <h3>两种模式对比</h3>
 <p class="hint hint-t">左右滑动看全表</p>
@@ -805,9 +829,11 @@
 <div class="scroll" tabindex="0" role="group" aria-label="哪些类别能脱敏"><table class="cmp">
 <thead><tr><th>处理方式</th><th>类别</th></tr></thead>
 <tbody>
-<tr><th>永远只拦</th><td>API key、私钥、凭证路径、高熵串</td></tr>
-<tr><th>可脱敏</th><td>手机号、邮箱、车牌，以及 L1 找出的人名、地址、机构名等</td></tr>
-<tr><th><span class="chip c-tbd">待定</span></th><td>身份证、银行卡、护照、回乡证等证件和卡号。现在的代码对其中校验通过的一律只拦。设计文档推荐首版只拦，待创始人定。</td></tr>
+<tr><th rowspan="4">永远只拦</th><td>密钥类：API key、私钥、凭证路径、高熵串</td></tr>
+<tr><td>证件号和卡号：身份证、银行卡、护照、港澳身份证、回乡证。校验位不对的身份证号也算</td></tr>
+<tr><td>个人薪酬、人事处分、病历。靠模型识别，会有漏报，不能承诺全部拦住</td></tr>
+<tr><td>没列出的类别，例如统一社会信用代码</td></tr>
+<tr><th>可脱敏</th><td>手机号、邮箱、车牌，以及模型找出的人名、地址、机构名等</td></tr>
 </tbody>
 </table></div>
 </section>
@@ -827,6 +853,7 @@
 <p>管理员开启外发时，要把这些说清楚。严格模式也有。</p>
 <ul>
 <li>模型可能漏报。外来文档里的诱导文字，可能让它漏得更多。</li>
+<li>个人薪酬、人事处分、病历靠模型识别，同样会漏报。这只是多一层保护，不能承诺全部拦住。</li>
 <li>换掉名字之后，剩下的业务事实仍会外发。在小公司里，「唯一的泰国区财务负责人」这类描述照样能认出是谁。</li>
 <li>不做通用匿名化。</li>
 </ul>
@@ -840,7 +867,7 @@
 <tbody>
 <tr><td>1 策略</td><td><code>GET/PUT /admin/api/v1/privacy/policy</code><br><code>{&quot;egress_mode&quot;:&quot;block&quot;|&quot;redact&quot;,&quot;allowed_destinations&quot;:[&quot;&lt;provider id&gt;&quot;,...]}</code><br>GET 另返回 <code>configured</code> 和 <code>updated_at</code>，从没写过时 <code>"configured": false</code>。PUT 幂等。<br>第一次 PUT 不可逆，哪怕写的是空列表。本期没有清除接口。</td><td><span class="chip c-todo">待开发</span></td></tr>
 <tr><td>2 请求头</td><td><code>X-iDoris-Privacy: local_only|any</code></td><td><span class="chip c-on">iDoris：已上线</span><br><span class="chip c-todo">Agent24：待开发</span></td></tr>
-<tr><td></td><td><code>X-iDoris-Destinations: &lt;id&gt;,&lt;id&gt;</code>，只能收窄<br>Agent24 标 <code>any</code> 时必带。其他客户端可选，不带就按策略全集。</td><td><span class="chip c-todo">待开发</span></td></tr>
+<tr><td></td><td><code>X-iDoris-Destinations: &lt;id&gt;,&lt;id&gt;</code>，只能收窄<br>写过策略后，<code>any</code> 请求必带，所有客户端都一样。缺了就改本机，原因码 <code>no_allowed_destination</code>。</td><td><span class="chip c-todo">待开发</span></td></tr>
 <tr><td></td><td><code>X-iDoris-Complexity: simple|complex</code>，缺省 <code>simple</code></td><td><span class="chip c-on">已上线</span></td></tr>
 <tr><td>3 响应头</td><td><code>x-idoris-served-locality</code></td><td><span class="chip c-on">已上线</span></td></tr>
 <tr><td></td><td><code>x-idoris-privacy-outcome: local|redacted|external</code><br><code>x-idoris-privacy-reason</code>：只在需要外部模型的 <code>any</code> 请求被改为本机时出现，取值见上面十个原因码<br><code>X-iDoris-Redacted</code>：占位符个数，外发前就确定</td><td><span class="chip c-todo">待开发</span></td></tr>

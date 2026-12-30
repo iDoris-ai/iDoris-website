@@ -28,7 +28,6 @@ code { font-family:var(--mono),var(--han); font-size:.88em; overflow-wrap:anywhe
 .c-code { border-style:solid; color:var(--ink); }
 .c-todo { border:1px dashed var(--grey); color:var(--muted); }
 .c-pol { border:3px double var(--ink); }
-.c-tbd { border-color:var(--red); color:var(--red); }
 
 .hint { display:none; margin:0 0 8px; font-size:14px; font-weight:600; color:var(--out); }
 b.r { color:var(--red); }
@@ -100,8 +99,6 @@ marker { overflow:visible; }
 .p-todo { stroke:var(--grey); stroke-dasharray:4 3; }
 .t.pt-todo { fill:var(--muted); }
 .p-pol { stroke-width:2; }
-.p-tbd { stroke:var(--red); stroke-width:1.5; }
-.t.pt-tbd { fill:var(--red); font-weight:600; }
 .k-rule { fill:var(--bg); stroke:none; }
 .k-model { fill:var(--out); stroke:none; }
 .t.kt-model { fill:var(--card); }
