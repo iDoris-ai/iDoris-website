@@ -6,19 +6,19 @@ import worker from './public/_worker.js'
 const env = (extra) => ({
   PASSPORT_ISSUER: 'https://passport.idoris.ai',
   PASSPORT_CLIENT_ID: 'idoris-subsites-web',
-  SITE_ORIGIN: 'https://doris.idoris.ai',
+  SITE_ORIGIN: 'https://agent24.idoris.ai',
   GATE_SESSION_SECRET: 'x'.repeat(40),
   ASSETS: { fetch: async () => new Response('page') },
   ...extra,
 })
-const get = (path) => new Request('https://doris.idoris.ai' + path)
+const get = (path) => new Request('https://agent24.idoris.ai' + path)
 
 test('gated by default: a visitor who is not signed in is sent to the notice, for pages and files alike', async () => {
   for (const flag of [undefined, 'false', '', 'TRUE', '1']) {
     for (const path of ['/', '/site.css', '/_worker.js']) {
       const res = await worker.fetch(get(path), env({ SITE_PUBLIC: flag }))
       assert.equal(res.status, 302, `${flag} ${path}`)
-      assert.match(res.headers.get('location'), /^https:\/\/doris\.idoris\.ai\/auth\/notice\?return=/)
+      assert.match(res.headers.get('location'), /^https:\/\/agent24\.idoris\.ai\/auth\/notice\?return=/)
     }
   }
 })
@@ -61,4 +61,14 @@ test('public site: /auth/ still goes to the gate, so sign-in for /internal/ work
   assert.match(html, /@idoris\.ai/)
   const page = await worker.fetch(get('/authors/'), env({ SITE_PUBLIC: 'true' }))
   assert.equal(await page.text(), 'page')
+})
+
+test('the old domain redirects to the new one with the same path, signed in or not, public or not', async () => {
+  for (const flag of ['true', 'false']) {
+    for (const path of ['/', '/internal/data-protection/', '/auth/callback?code=x&state=y', '/site.css']) {
+      const res = await worker.fetch(new Request('https://doris.idoris.ai' + path), env({ SITE_PUBLIC: flag }))
+      assert.equal(res.status, 301, path)
+      assert.equal(res.headers.get('location'), 'https://agent24.idoris.ai' + path)
+    }
+  }
 })

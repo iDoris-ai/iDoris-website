@@ -1,6 +1,6 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  // Cloudflare Pages 项目 idoris-doris，自定义域名 doris.idoris.ai。
+  // Cloudflare Pages 项目 idoris-doris，自定义域名 agent24.idoris.ai（旧域名 doris.idoris.ai 仍挂着，只跳转到新域名）。
   // 发布：pnpm exec wrangler pages deploy --cwd subsites/doris（在仓库根目录运行）。
   "name": "idoris-doris",
   "pages_build_output_dir": "./public",
@@ -9,7 +9,7 @@
   "vars": {
     "PASSPORT_ISSUER": "https://passport.idoris.ai",
     "PASSPORT_CLIENT_ID": "idoris-subsites-web",
-    "SITE_ORIGIN": "https://doris.idoris.ai",
+    "SITE_ORIGIN": "https://agent24.idoris.ai",
     // "false"：先登录才能看。"true"：公开。只改这一处。
     "SITE_PUBLIC": "false"
   }

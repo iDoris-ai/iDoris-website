@@ -343,7 +343,7 @@
 <tr><td><code>redaction_residual</code></td><td>脱敏后仍有残留</td><td>新增</td></tr>
 <tr><td><code>policy_unavailable</code></td><td>策略读不出来</td><td>新增</td></tr></tbody>
 </table></div>
-<p class="small">外发总开关没有画进图里。<code>restore_failed</code> 是报错，不在这十个里。Agent24 遇到不认识的原因码，显示「已留在本机，原因未知」。</p>
+<p class="small">外发总开关在第 [4] 步最先检查，早于读策略；图上没有单独画这条线。<code>restore_failed</code> 是报错，不在这十个里。Agent24 遇到不认识的原因码，显示「已留在本机，原因未知」。</p>
 <h3>用户会被告知什么</h3>
 <p class="hint hint-t">左右滑动看全表</p>
 <div class="scroll" tabindex="0" role="group" aria-label="用户会被告知什么"><table>
@@ -353,7 +353,7 @@
 <tr><td><b>没有离开内网</b>：不需要外部模型，或本来就是 <code>local_only</code></td><td>200</td><td><code>local</code></td><td>没有原因码</td></tr>
 <tr><td><b>脱敏后外发</b></td><td>200</td><td><code>redacted</code></td><td><code>X-iDoris-Redacted</code>：占位符个数</td></tr>
 <tr><td><b>没有命中，原文外发</b></td><td>200</td><td><code>external</code></td><td>—</td></tr>
-<tr><td><b>要留在本机，但本机模型也不可用</b></td><td colspan="3">如实报不可用，不改走外部。</td></tr>
+<tr><td><b>要留在本机，但本机模型也不可用</b></td><td colspan="3">如实报不可用，不改走外部。没有可用的本机模型时返回 503 <code>local_only_unavailable</code>；本机模型运行出错时返回它原来的错误。</td></tr>
 </tbody>
 </table></div>
 <p class="small">改为本机处理是正常完成，原因只在响应头里，不写进正文。<code>x-idoris-served-locality</code> 如实给出实际在哪里处理。<span class="chip c-on">x-idoris-served-locality：已上线</span> <span class="chip c-todo">其余三个响应头：待开发</span></p>

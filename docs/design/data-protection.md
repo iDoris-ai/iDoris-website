@@ -8,6 +8,6 @@
 本仓库只维护它的图解页：
 
 - 源文件：[subsites/doris/public/internal/data-protection/](../../subsites/doris/public/internal/data-protection/index.html)
-- 线上：<https://doris.idoris.ai/internal/data-protection/>（要用 @idoris.ai 邮箱登录）
+- 线上：<https://agent24.idoris.ai/internal/data-protection/>（要用 @idoris.ai 邮箱登录）
 
 内容有改动时，先改 iDoris 那份文档，图解页跟着改，并在页首标明对应的文档版本。
