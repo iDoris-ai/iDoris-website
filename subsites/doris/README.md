@@ -1,6 +1,6 @@
-# doris.idoris.ai · Doris 企业大脑产品线
+# doris.idoris.ai · Agent24 介绍页
 
-对外介绍页：定位、产品体系、今天做到和没做到的、开源仓库、做事原则。英文和中文两种语言。页面内容按「可以随时公开」写，发布前先登录才能看。
+对外介绍页：使命、Agent24 的产品定位、数据保护、硬件、怎么合作、今天有什么没有什么、开源仓库。对外产品名只用 Agent24，里面的大脑叫 iDoris；Doris 是吉祥物，不是产品名。英文和中文两种语言。页面内容按「可以随时公开」写，发布前先登录才能看。
 
 Cloudflare Pages 项目 `idoris-doris`，只发布 `public/`。入口是 [public/_worker.js](public/_worker.js)，登录逻辑在子站共用的 [gate.js](../_gate/gate.js)：先用 iDoris Passport 登录，且只有已验证的 @idoris.ai 邮箱能进。
 
