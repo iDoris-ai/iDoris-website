@@ -146,6 +146,13 @@ figcaption .chip { flex:none; }
 .repos { list-style:none; padding:0; }
 .repos li { display:grid; grid-template-columns:220px 1fr; gap:4px 20px; margin:0; padding:8px 0; overflow-wrap:anywhere; }
 
+/* 插图与报价表 */
+.art { display:block; width:100%; max-width:640px; height:auto; margin:24px 0; }
+.card .more { margin:14px 0 0; font-weight:600; }
+.price td:nth-child(2) { width:auto; }
+.price .money { white-space:nowrap; }
+.price + p { margin-top:18px; }
+
 @media (max-width:760px) {
   .grid.three, .grid.two, .cols, .steps, .stages { grid-template-columns:1fr; }
   section { padding:34px 0; }

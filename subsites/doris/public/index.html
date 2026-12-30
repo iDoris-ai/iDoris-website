@@ -18,6 +18,7 @@
       <a href="#data-protection" data-zh="数据保护">Data protection</a>
       <a href="#hardware" data-zh="硬件">Hardware</a>
       <a href="#work" data-zh="怎么合作">How we work</a>
+      <a href="#pricing" data-zh="报价">Pricing</a>
       <a href="#roadmap" data-zh="走到哪一步">Stages</a>
       <a href="#status" data-zh="现状">Status</a>
       <a href="#open" data-zh="开源">Open source</a>
@@ -35,6 +36,7 @@
     <p class="label" data-zh="我们的使命">Our mission</p>
     <h1 data-zh="通过建立 AI Native <span class=nb>数字系统，</span><span class=nb>帮助组织和人们</span><span class=nb>更好地使用 AI。</span>">We build AI-native systems that help people and organizations get more out of AI.</h1>
     <p class="lede" data-zh="我们的愿景：人人拥有数字福祉。">Our vision: a digital future where everyone thrives.</p>
+    <img class="art" src="/assets/hero.webp" width="1200" height="800" alt="Doris sets up a small office machine while Cherry the dog watches">
     <div class="pair">
       <div class="card">
         <p class="label" data-zh="面向人">For people</p>
@@ -173,6 +175,7 @@
     <p class="lede" data-zh="模型厂商卖的是通用能力和 token。它们没有某一家企业的业务知识、内部规则和做事经验。Agent24 要做的，是把这些变成 AI 能执行的能力，并且留在企业手里。">Model vendors sell general ability and tokens. They do not have one particular organization's business knowledge, internal rules and working experience. Agent24 is meant to turn those into something AI can carry out, and to keep it in the organization's hands.</p>
     <p data-zh="下面四点按重要性排列。">Four points, in order of importance.</p>
 
+    <img class="art" src="/assets/protect.webp" width="1200" height="800" loading="lazy" alt="Doris covers sensitive lines on a document while Cherry guards the door">
     <div class="card first" id="data-protection">
       <h3 data-zh="1. 数据保护">1. Data protection</h3>
       <p data-zh="我们的原则：数据不出内网；要用外部模型时，先去掉敏感内容；去不干净，就不发。这条原则现在只实现了一部分。">Our rule: data stays on the organization's own network. If an outside model is needed, sensitive content is removed first. If it cannot be removed cleanly, nothing is sent. Only part of this works today.</p>
@@ -183,6 +186,7 @@
         <li><span class="chip none" data-zh="没有">Not built</span><span data-zh="用本地模型识别人名和地址。">Recognising names and addresses with a local model.</span></li>
         <li><span class="chip none" data-zh="没有">Not built</span><span data-zh="在 Agent24 客户端里接上这套保护。">Connecting this protection to the Agent24 client.</span></li>
       </ul>
+      <p class="more"><a href="/internal/data-protection/" data-zh="看图解：数据保护是怎么做的 →">See it in diagrams: how data protection works (in Chinese) →</a></p>
     </div>
     <div class="grid three">
       <div class="card">
@@ -249,8 +253,8 @@
       </div>
     </div>
 
-    <h3 class="sub" data-zh="两条硬件路线">Two hardware routes</h3>
-    <div class="grid two">
+    <h3 class="sub" data-zh="三条硬件路线">Three hardware routes</h3>
+    <div class="grid three">
       <div class="card">
         <h4 data-zh="Apple 统一内存的机器">Apple machines with unified memory</h4>
         <p data-zh="例如 Mac mini 和 Mac Studio。iDoris 本地模型网关现在只支持这一条。">Such as Mac mini and Mac Studio. This is the only route the iDoris local model gateway supports today.</p>
@@ -258,6 +262,10 @@
       <div class="card">
         <h4 data-zh="NVIDIA 显卡工作站">Workstations with an NVIDIA GPU</h4>
         <p data-zh="配独立显卡的工作站。iDoris 本地模型网关现在还不支持。">Workstations with a separate graphics card. The iDoris local model gateway does not support these today.</p>
+      </div>
+      <div class="card">
+        <h4 data-zh="国产芯片的机器">Machines with Chinese AI chips</h4>
+        <p data-zh="先看两款：华为昇腾 Atlas 300I Duo，和 2026 年 12 月刚发布的摩尔线程 MTT S180。正在评估，还没有选定，iDoris 本地模型网关现在也不支持。先要确认三件事：在泰国买不买得到、有没有保修；合不合当地和出口管制的规定；我们用的模型跑起来够不够快。">We are looking at two cards first: the Huawei Ascend Atlas 300I Duo, and the Moore Threads MTT S180 announced in December 2026. Neither has been chosen, and the iDoris local model gateway does not support them today. Three things come first: whether they can be bought and serviced in Thailand, whether local and export-control rules allow it, and whether the models we use run fast enough on them.</p>
       </div>
     </div>
     <p data-zh="我们不绑定某一家硬件厂商。">We are not tied to one hardware vendor.</p>
@@ -306,7 +314,7 @@
     </dl>
 
     <h3 class="sub" data-zh="打算怎么收费">How we plan to charge</h3>
-    <p data-zh="年费按组织规模分三档，同一档里人多人少不加钱，也不按请求次数收。价格还没有定。">A yearly fee in three tiers by organization size. Within a tier, more people do not cost more, and we do not charge per request. Prices are not set yet.</p>
+    <p data-zh="年费按组织规模分三档，同一档里人多人少不加钱，也不按请求次数收。试行价见下面的报价表。">A yearly fee in three tiers by organization size. Within a tier, more people do not cost more, and we do not charge per request. The trial prices are in the table below.</p>
     <p data-zh="<b>我们打算让你不续费也能继续用。</b>到期后停止更新、异地备份、远程访问和支持；软件照常运行，不锁功能。完整带走数据也是目标，它要等整机备份和记忆导出做完，这两项今天都还没有。"><b>We plan for it to keep working if you do not renew.</b> Updates, off-site backup, remote access and support stop. The software goes on running and no feature is locked. Taking all your data with you is also a goal. It depends on whole-machine backup and memory export, and neither exists today.</p>
     <h3 class="sub" data-zh="打算怎么分工">Who does what (planned)</h3>
     <div class="grid two">
@@ -327,6 +335,81 @@
         </ul>
       </div>
     </div>
+  </section>
+
+  <section id="pricing">
+    <h2 data-zh="实施阶段和报价">Steps and prices</h2>
+    <p data-zh="<b>这是试行价，还没有开始销售。</b>我们先用它和头几家组织试，再定正式价格。以双方书面确认的报价单为准。"><b>These are trial prices, and sales have not started.</b> We will test them with the first few organizations before setting final ones. Only a written quotation agreed by both sides counts.</p>
+    <img class="art" src="/assets/stages.webp" width="1200" height="800" loading="lazy" alt="Doris and Cherry on the first of four steps">
+    <h3 class="sub" data-zh="一个月怎么走">How the month goes</h3>
+    <table class="status price">
+      <thead><tr><th data-zh="阶段">Step</th><th data-zh="做什么">What happens</th><th data-zh="你拿到什么">What you get</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row" data-zh="开工前">Before we start</th>
+          <td data-zh="写定范围和分工，定下要搬的那条业务，由你出 20 到 40 道真实业务题。">Agree the scope and who does what, choose the one process to move, and collect 20 to 40 real questions from your work.</td>
+          <td data-zh="一份双方确认的范围和分工">A scope and division of work both sides have agreed</td>
+        </tr>
+        <tr>
+          <th scope="row" data-zh="第 1 周：安装和接入">Week 1: install and connect</th>
+          <td data-zh="装好软件，建好成员和权限，放进第一批资料。">Install the software, set up members and access, and load the first documents.</td>
+          <td data-zh="节点能用，备份恢复过一次">A working node, with one backup restored as a test</td>
+        </tr>
+        <tr>
+          <th scope="row" data-zh="第 2 到 3 周：搬一条业务">Weeks 2–3: move one process</th>
+          <td data-zh="用现有模块组装，把选定的业务从头到尾跑通。">Assemble it from existing modules and run the chosen process from start to finish.</td>
+          <td data-zh="一条在节点上跑通的业务">One process running on the node</td>
+        </tr>
+        <tr>
+          <th scope="row" data-zh="第 4 周：培训和验收">Week 4: train and check</th>
+          <td data-zh="教会使用的人，用开工前那套题逐题验收，然后交接。">Train the people who will use it, check the answers against your questions, then hand over.</td>
+          <td data-zh="你的人能自己用；题目和结果都留给你">Your people can run it alone; you keep the questions and results</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3 class="sub" data-zh="试行价（泰铢）">Trial prices (Thai baht)</h3>
+    <table class="status price">
+      <thead><tr><th data-zh="项目">Item</th><th data-zh="怎么收">Charged</th><th data-zh="价格">Price</th><th data-zh="包含什么">What it covers</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row" data-zh="一个月的示范">One-month demonstration</th>
+          <td data-zh="一次性">Once</td>
+          <td class="money"><b>฿90,000 – 150,000</b></td>
+          <td data-zh="上面四步全部包含。按业务的复杂程度定，开工前写定。">Covers all four steps above. Set by how complex the process is, and fixed before we start.</td>
+        </tr>
+        <tr>
+          <th scope="row" data-zh="节点年费 · 小">Node, yearly · small</th>
+          <td data-zh="每年">Per year</td>
+          <td class="money"><b>฿36,000</b></td>
+          <td data-zh="更新、加密异地备份、远程访问、故障响应，和一包外部模型额度。">Updates, encrypted off-site backup, remote access, fault response, and an allowance for outside models.</td>
+        </tr>
+        <tr>
+          <th scope="row" data-zh="节点年费 · 中">Node, yearly · medium</th>
+          <td data-zh="每年">Per year</td>
+          <td class="money"><b>฿72,000</b></td>
+          <td data-zh="内容同上，人更多，备份量和额度更大。">The same, for more people, with more backup and a larger allowance.</td>
+        </tr>
+        <tr>
+          <th scope="row" data-zh="节点年费 · 大">Node, yearly · large</th>
+          <td data-zh="每年">Per year</td>
+          <td class="money"><b>฿120,000</b></td>
+          <td data-zh="内容同上，人数、备份量和额度最大的一档。">The same, for the largest number of people, backup and allowance.</td>
+        </tr>
+        <tr>
+          <th scope="row" data-zh="调优服务（可选）">Tuning service (optional)</th>
+          <td data-zh="每年或每季">Per year or quarter</td>
+          <td class="money"><span data-zh="还没定">Not set yet</span></td>
+          <td data-zh="交接之后再选，先只做月度体检。">Chosen after handover. It starts with the monthly check-up only.</td>
+        </tr>
+        <tr>
+          <th scope="row" data-zh="机器（可选）">Machine (optional)</th>
+          <td data-zh="一次性">Once</td>
+          <td class="money"><span data-zh="还没定">Not set yet</span></td>
+          <td data-zh="可以自己买。由我们代购时，机器按单采购，另收预装费。">You can buy your own. If we buy it for you, it is bought to order and we charge for installing the software.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p data-zh="<b>第一年合计：฿126,000 到 270,000</b>，就是示范加一年节点年费，不含机器和调优。第二年起只付年费。三档按人数分，人数的分界还没有定；税在报价单上另外写明。"><b>First year in total: ฿126,000 to 270,000</b>, which is the demonstration plus one year of the node, without the machine or tuning. From the second year you pay only the yearly fee. The three tiers go by number of people, and the cut-off points are not set yet. Tax is stated separately in the quotation.</p>
   </section>
 
   <section id="roadmap">
