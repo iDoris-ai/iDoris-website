@@ -24,4 +24,4 @@ node --test subsites/doris/worker.test.mjs
 
 ## 内部页
 
-`public/internal/` 下是只给内部看的设计页，例如 `internal/data-protection/`（数据保护：隐私分级与脱敏，文字版在 [docs/design/data-protection.md](../../docs/design/data-protection.md)）。`SITE_PUBLIC` 改成 `"true"` 之后，这个目录仍然要用 @idoris.ai 邮箱登录才能看（见 `public/_worker.js` 的 `alwaysGated`）。这个仓库是公开的，所以这些页面的源文件本身任何人都能在 GitHub 上读到；登录只限制网站上的访问。不能公开的内容不要放进来。
+`public/internal/` 下是只给内部看的设计页，例如 `internal/data-protection/`（数据保护：隐私分级与脱敏；设计文档正文在 iDoris 仓库，见 [docs/design/data-protection.md](../../docs/design/data-protection.md) 里的指引）。`SITE_PUBLIC` 改成 `"true"` 之后，这个目录仍然要用 @idoris.ai 邮箱登录才能看（见 `public/_worker.js` 的 `alwaysGated`）。这个仓库是公开的，所以这些页面的源文件本身任何人都能在 GitHub 上读到；登录只限制网站上的访问。不能公开的内容不要放进来。
